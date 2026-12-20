@@ -1,0 +1,95 @@
+<section class="section ritual" id="ritual">
+  <div class="wrap ritual__grid">
+    <div class="ritual__sticky">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign cls = ''
+          if forloop.first
+            assign cls = 'is-active'
+          endif
+        -%}
+        {%- if block.settings.image -%}
+          {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: cls, sizes: '50vw', widths: '600, 900, 1200' }}
+        {%- else -%}
+          <img src="{{ block.settings.fallback | asset_url }}" alt="" width="900" height="1200" loading="lazy"{% if forloop.first %} class="is-active"{% endif %}>
+        {%- endif -%}
+      {%- endfor -%}
+      <span class="ritual__counter">01 / 0{{ section.blocks.size }}</span>
+    </div>
+    <div>
+      <div class="ritual__intro reveal">
+        <span class="eyebrow" style="color:var(--c-gold-soft)">{{ section.settings.eyebrow }}</span>
+        <h2 class="h2" style="margin-top:22px">{{ section.settings.heading }}</h2>
+        <p class="lede">{{ section.settings.text }}</p>
+      </div>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.image
+            assign step_img = block.settings.image | image_url: width: 900
+          else
+            assign step_img = block.settings.fallback | asset_url
+          endif
+        -%}
+        <div class="step{% if forloop.first %} is-active{% endif %}" style="--step-img:url({{ step_img }})" {{ block.shopify_attributes }}>
+          <div class="step__num">0{{ forloop.index }}</div>
+          <div class="step__label">{{ block.settings.label }}</div>
+          <h3 class="h3">{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+          {%- assign sp = block.settings.product -%}
+          {%- if sp and sp.title != blank -%}
+            <a href="{{ sp.url }}" class="step__prod">
+              {{ sp.featured_media | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+              <span>{{ sp.title }}<small>{{ sp.price | money }}</small></span>
+            </a>
+          {%- else -%}
+            {%- liquid
+              assign fb_img = 'adl-brush.jpg'
+              assign fb_title = 'Lymphatic Facial Brush'
+              assign fb_price = '$29.99'
+              if forloop.index == 2
+                assign fb_img = 'adl-oil.jpg'
+                assign fb_title = 'Golden Radiance Oil'
+                assign fb_price = '$34.99'
+              elsif forloop.index == 3
+                assign fb_img = 'adl-wrap.jpg'
+                assign fb_title = 'Contour Lift Wrap'
+                assign fb_price = '$39.99'
+              endif
+            -%}
+            <a href="#product" data-switch-view="product" class="step__prod">
+              <img src="{{ fb_img | asset_url }}" alt="" width="48" height="48" loading="lazy">
+              <span>{{ fb_title }}<small>{{ fb_price }}</small></span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ritual steps",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The AsadDevLabs Ritual" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three steps.<br><em>Ten minutes.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A routine that never feels like a chore — just a quiet pause tailored around drainage, nourishment, and gentle lift." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback", "label": "Fallback asset filename", "default": "adl-ritual.jpg" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Release · 3 Minutes" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Awaken gentle lymphatic flow" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Sweep upward from chin to ear to ease tension and prepare the canvas for clearer, softer contours." },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ritual steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

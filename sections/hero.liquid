@@ -1,0 +1,78 @@
+<section class="hero">
+  <div class="hero__media">
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: fetchpriority: 'high', loading: 'eager', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400' }}
+    {%- else -%}
+      <img src="{{ 'adl-hero.jpg' | asset_url }}" alt="" width="1920" height="1080" fetchpriority="high">
+    {%- endif -%}
+  </div>
+  <div class="wrap hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow hero__fade" style="--d:.1s">{{ section.settings.eyebrow }}</span>
+      <h1 class="display hero__title">
+        <span class="line"><span style="--d:.25s">{{ section.settings.line_1 }}</span></span>
+        <span class="line"><span style="--d:.4s">{{ section.settings.line_2 }}</span></span>
+        <span class="line"><span style="--d:.55s"><em>{{ section.settings.line_3 }}</em></span></span>
+      </h1>
+      <p class="lede hero__fade" style="--d:.9s">{{ section.settings.text }}</p>
+      <div class="hero__ctas hero__fade" style="--d:1.05s">
+        {%- if section.settings.button_1 != blank -%}
+          <a href="{{ section.settings.link_1 | default: '#product' }}"{% if section.settings.link_1 == blank %} data-switch-view="product"{% endif %} class="btn">{{ section.settings.button_1 }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        {%- endif -%}
+        {%- if section.settings.button_2 != blank -%}
+          <a href="{{ section.settings.link_2 | default: '#collection' }}" class="btn btn--ghost">{{ section.settings.button_2 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="hero__foot hero__fade" style="--d:1.3s">
+      <div class="proof">
+        {% render 'stars' %}
+        <div>{{ section.settings.proof }}</div>
+      </div>
+      <span class="scroll-cue">{{ 'general.scroll' | t }}</span>
+      {%- assign fp = section.settings.product -%}
+      {%- if fp == blank or fp.title == blank -%}
+        {%- assign fp = collections['all'].products.first -%}
+      {%- endif -%}
+      {%- if fp and fp.title != blank -%}
+        <a href="{{ fp.url }}" class="hero__card">
+          {%- if fp.featured_media -%}
+            {{ fp.featured_media | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+          {%- else -%}
+            <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64" loading="lazy">
+          {%- endif -%}
+          <div><small>{{ section.settings.card_label }}</small><span>{{ fp.title }}</span></div>
+          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      {%- else -%}
+        <a href="#product" data-switch-view="product" class="hero__card">
+          <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64" loading="lazy">
+          <div><small>{{ section.settings.card_label }}</small><span>Contour Lift Wrap</span></div>
+          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The At-Home Contour Ritual" },
+    { "type": "text", "id": "line_1", "label": "Headline line 1", "default": "Your face," },
+    { "type": "text", "id": "line_2", "label": "Headline line 2", "default": "quietly" },
+    { "type": "text", "id": "line_3", "label": "Headline line 3 (italic)", "default": "refined." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Visibly lifted contours without needles or clinics. Gentle daily rituals designed to fit real life: ten calm minutes, entirely yours." },
+    { "type": "text", "id": "button_1", "label": "Primary button", "default": "Explore the ritual" },
+    { "type": "url", "id": "link_1", "label": "Primary link" },
+    { "type": "text", "id": "button_2", "label": "Secondary button", "default": "Shop bestsellers" },
+    { "type": "url", "id": "link_2", "label": "Secondary link" },
+    { "type": "text", "id": "proof", "label": "Social proof", "default": "4.9 / 5 · Trusted by 12,000+ daily ritualists" },
+    { "type": "product", "id": "product", "label": "Featured product card" },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "No. 01 — Bestseller" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

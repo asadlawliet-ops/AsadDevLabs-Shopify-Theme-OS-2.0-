@@ -1,0 +1,58 @@
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="sec-head sec-head--center"><div class="reveal"><span class="eyebrow eyebrow--plain">{{ section.settings.eyebrow }}</span><h2 class="h2">{{ section.settings.heading }}</h2></div></div>
+    <div class="compare reveal">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">{{ 'product.feature' | t }}</span></th>
+            <th scope="col" class="is-us">{{ shop.name | default: 'AsadDevLabs' | upcase }}</th>
+            <th scope="col">{{ section.settings.col_2 }}</th>
+            <th scope="col">{{ section.settings.col_3 }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <td>{{ block.settings.label }}</td>
+              {%- assign vals = block.settings.us | append: '|' | append: block.settings.v2 | append: '|' | append: block.settings.v3 | split: '|' -%}
+              {%- for v in vals -%}
+                {%- capture cls -%}{% if forloop.first %}is-us {% endif %}{% if v == 'yes' %}yes{% elsif v == 'no' %}no{% endif %}{%- endcapture -%}
+                <td class="{{ cls | strip }}">
+                  {%- if v == 'yes' -%}<svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg>
+                  {%- elsif v == 'no' -%}<svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg>
+                  {%- else -%}{{ v }}{%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Difference" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why <em>AsadDevLabs?</em>" },
+    { "type": "text", "id": "col_2", "label": "Column 2", "default": "In-Clinic Treatment" },
+    { "type": "text", "id": "col_3", "label": "Column 3", "default": "Generic Straps" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Needle-free & non-invasive" },
+        { "type": "text", "id": "us", "label": "AsadDevLabs (yes / no / text)", "default": "yes" },
+        { "type": "text", "id": "v2", "label": "Column 2 (yes / no / text)", "default": "no" },
+        { "type": "text", "id": "v3", "label": "Column 3 (yes / no / text)", "default": "yes" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Comparison", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

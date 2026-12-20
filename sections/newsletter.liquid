@@ -1,0 +1,31 @@
+<section class="section news">
+  <div class="wrap news__grid">
+    <div class="reveal"><span class="eyebrow">{{ section.settings.eyebrow }}</span><h2 class="h2" style="margin-top:22px">{{ section.settings.heading }}</h2></div>
+    <div class="reveal" style="--d:.1s">
+      <p class="lede" style="margin:0 0 28px">{{ section.settings.text }}</p>
+      {% form 'customer', class: 'news__form', id: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="nl-email-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+        <input id="nl-email-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">
+        <button type="submit">{{ 'newsletter.submit' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        {%- if form.posted_successfully? -%}
+          <p class="news__fine" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- endif -%}
+      {% endform %}
+      <p class="news__fine">{{ section.settings.fine }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The AsadDevLabs Circle" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "10% off your <br><em>first order.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Ritual notes, seasonal guides, and early access — sent once a month, never noisy." },
+    { "type": "text", "id": "fine", "label": "Fine print", "default": "By subscribing, you agree to our privacy policy. Unsubscribe anytime." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

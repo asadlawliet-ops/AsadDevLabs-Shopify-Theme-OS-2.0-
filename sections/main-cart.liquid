@@ -1,0 +1,42 @@
+<section class="section">
+  <div class="wrap" style="max-width:960px;">
+    <h1 class="h2 reveal" style="margin-bottom:36px;">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="reveal">
+        <div style="display:grid;gap:24px;border-top:1px solid var(--c-line);padding-top:24px;">
+          {%- for item in cart.items -%}
+            <div class="cart-line" style="grid-template-columns:100px 1fr auto;gap:24px;">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy' }}
+              {%- endif -%}
+              <div>
+                <a href="{{ item.url }}" class="cart-line__title" style="font-size:24px;">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="cart-line__meta">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div style="margin-top:12px;">{{ 'product.quantity' | t }}: {{ item.quantity }}</div>
+              </div>
+              <div class="price" style="font-size:18px;">{{ item.final_line_price | money }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--c-line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+          <div style="font-size:18px;"><b>{{ 'cart.subtotal' | t }}:</b> {{ cart.total_price | money }}</div>
+          <button type="submit" name="checkout" class="btn">{{ 'cart.checkout' | t }} <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></button>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="reveal" style="text-align:center;padding:60px 0;">
+        <p class="lede" style="margin:0 auto 28px;">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'general.view_all' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": []
+}
+{% endschema %}

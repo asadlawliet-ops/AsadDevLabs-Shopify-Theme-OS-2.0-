@@ -1,0 +1,79 @@
+{%- liquid
+  assign brand_name = shop.name
+  if brand_name == blank or brand_name == 'My Store'
+    assign brand_name = 'AsadDevLabs'
+  endif
+  assign is_empty_store = true
+  if collections['all'].products_count > 0
+    assign is_empty_store = false
+  endif
+  assign clean_title = page_title
+  if is_empty_store and template.name == '404'
+    assign clean_title = 'The At-Home Contour Ritual'
+  endif
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f2eb">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <title>
+      {{- clean_title -}}
+      {%- if current_tags %} &ndash; "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ current_page }}{% endif -%}
+      {%- unless clean_title contains brand_name %} &ndash; {{ brand_name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {%- if settings.favicon -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    {% render 'seo-meta' %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="tpl-{{ template.name }}">
+    <a class="visually-hidden" href="#main">{{ 'general.skip_to_content' | t }}</a>
+    {% render 'icon-sprite' %}
+    {% section 'header' %}
+    <main id="main">
+      {%- if is_empty_store and settings.enable_demo_switcher != false -%}
+        {%- if template.name == 'index' -%}
+          <div data-view-panel="home">
+            {{ content_for_layout }}
+          </div>
+          <div data-view-panel="product" hidden>
+            {% render 'product-showcase' %}
+          </div>
+        {%- elsif template.name == 'product' -%}
+          <div data-view-panel="home" hidden>
+            {% render 'home-showcase' %}
+          </div>
+          <div data-view-panel="product">
+            {{ content_for_layout }}
+          </div>
+        {%- else -%}
+          {{ content_for_layout }}
+        {%- endif -%}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
+    </main>
+    {% section 'footer' %}
+    {% render 'cart-drawer' %}
+    {%- if is_empty_store and settings.enable_demo_switcher != false -%}
+      <div class="view-switcher" role="navigation" aria-label="Switch view">
+        <button type="button" class="view-switcher__btn is-active" data-switch-view="home">Home</button>
+        <button type="button" class="view-switcher__btn" data-switch-view="product">Product</button>
+      </div>
+    {%- endif -%}
+    <div class="toast" role="status"></div>
+  </body>
+</html>

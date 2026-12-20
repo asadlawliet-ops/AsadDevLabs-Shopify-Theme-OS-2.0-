@@ -1,0 +1,45 @@
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div class="reveal"><span class="eyebrow">{{ section.settings.eyebrow }}</span><h2 class="h2">{{ section.settings.heading }}</h2></div><p class="lede reveal">{{ section.settings.text }}</p></div>
+    <div class="how__grid">
+      {%- for block in section.blocks -%}
+        <div class="how__item reveal" style="--d:{{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}>
+          <div class="how__img">
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 130px', widths: '300, 600, 900' }}
+            {%- else -%}
+              <img src="{{ block.settings.fallback | default: 'adl-ritual.jpg' | asset_url }}" alt="" width="700" height="875" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div><span class="how__time">{{ block.settings.time }}</span><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How to use",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How To Use" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Effortless by <em>design.</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Three calm steps that turn every evening into a restorative ritual." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback", "label": "Fallback asset filename" },
+        { "type": "text", "id": "time", "label": "Time", "default": "2 Minutes" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Prepare" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Cleanse skin and glide the brush and oil gently along chin and neck." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "How to use", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

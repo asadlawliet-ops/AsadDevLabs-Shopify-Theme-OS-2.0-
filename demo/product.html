@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour Lift Wrap — AsadDevLabs</title>
+<meta name="description" content="Breathable sculpting wrap for chin and jawline — interactive PDP demo for the AsadDevLabs Shopify OS 2.0 theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="preload" as="image" href="../assets/adl-wrap.jpg" fetchpriority="high">
+<style>html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}</style>
+</head>
+<body class="tpl-product">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H5M10 6.5 4.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 8h17M3.5 16h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.2v3.3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.2 15a2.9 2.9 0 0 0 2.8 2.6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10.5 5 20 4.5 19.5 14 14.5 19 5 19Z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M19.5 4.5c-6 0-11 4-11 10.5V20"/><path d="M8.5 15c6.5 0 11-4.5 11-10.5"/><path d="M8.5 11h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7L12 2.8Z"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></symbol>
+  <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.4"/><path d="M15.5 33 24 12.5 32.5 33"/><path d="M18.6 26h10.8"/><circle cx="24" cy="9.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="site-top is-solid">
+  <div class="announce" role="region" aria-label="Announcements">
+    <div class="announce__track">
+      <div class="announce__item"><span><b>Seasonal Edit</b> — 10% off your first ritual with code <code>RITUAL10</code></span><i class="announce__dot"></i><span>Free shipping over $49</span><i class="announce__dot"></i><span>30-day results guarantee</span><i class="announce__dot"></i><span>Trusted by 12,000+ daily ritualists</span><i class="announce__dot"></i></div>
+      <div class="announce__item" aria-hidden="true"><span><b>Seasonal Edit</b> — 10% off your first ritual with code <code>RITUAL10</code></span><i class="announce__dot"></i><span>Free shipping over $49</span><i class="announce__dot"></i><span>30-day results guarantee</span><i class="announce__dot"></i><span>Trusted by 12,000+ daily ritualists</span><i class="announce__dot"></i></div>
+    </div>
+  </div>
+  <header class="hdr">
+    <div>
+      <nav class="hdr__nav" aria-label="Primary navigation">
+        <a href="index.html#collection">Shop</a><a href="product.html">Bestseller</a><a href="index.html#ritual">The Ritual</a><a href="index.html#philosophy">About</a>
+      </nav>
+      <button type="button" class="hdr__menu hdr__icon" data-open=".mnav" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+    <a href="index.html" class="hdr__logo" aria-label="AsadDevLabs Home">
+      <span class="logo"><svg class="logo__mark" fill="none" stroke="currentColor" stroke-width="1.1"><use href="#logo-mark"/></svg><span class="logo__word">ASADDEVLABS</span></span>
+    </a>
+    <div class="hdr__icons">
+      <a href="index.html#collection" class="hdr__icon hide-m" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></a>
+      <a href="index.html#collection" class="hdr__icon hide-m" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></a>
+      <a href="#" class="hdr__icon" data-open=".cart-drawer" aria-label="Bag"><svg class="i"><use href="#i-bag"/></svg><span class="hdr__count" data-cart-count hidden>0</span></a>
+    </div>
+  </header>
+</div>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="index.html#collection">Bestsellers</a><span>/</span><span aria-current="page">Contour Lift Wrap</span></nav>
+    <div class="pdp">
+      <div class="gallery-wrap">
+        <div class="gallery">
+          <div class="gallery__item"><span class="gallery__badge">Bestseller</span><img src="../assets/adl-wrap.jpg" alt="Contour Lift Wrap on travertine stone" width="1200" height="1200" fetchpriority="high"></div>
+          <div class="gallery__item"><img src="../assets/adl-model-wrap.jpg" alt="Contour Lift Wrap worn in bathroom" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="../assets/adl-wrap-detail.jpg" alt="Breathable knit and ear-contour detail" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="../assets/adl-ritual.jpg" alt="Preparation step with wooden sculpting tool" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="../assets/adl-review-2.jpg" alt="Radiant portrait after daily ritual" width="800" height="1000" loading="lazy"></div>
+        </div>
+        <span class="gallery__count">1 / 5</span>
+      </div>
+
+      <div class="pinfo">
+        <a href="#reviews" class="pinfo__rating"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><b>4.9</b> · <u>2,418 reviews</u></span></a>
+        <h1 class="pinfo__title">Contour Lift <em>Wrap</em></h1>
+        <p class="pinfo__sub">Breathable sculpting wrap for chin &amp; jawline</p>
+        <div class="pinfo__price"><span class="now" data-price-now>$39.99</span><s data-price-compare>$59.99</s><span class="save" data-price-save>Save 33%</span><span class="pinfo__tax">Tax included</span></div>
+        <p class="pinfo__desc">Soft, even compression for a visibly more defined jawline — without needles or clinic visits. Featherlight, breathable, and comfortable enough to wear while reading, resting, or overnight.</p>
+        <ul class="benefits">
+          <li><svg class="i"><use href="#i-check"/></svg>Supports chin &amp; jawline contour</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Breathable, skin-gentle weave</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Customizable hook-and-loop fit</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Includes 30-day ritual guide</li>
+        </ul>
+
+        <fieldset class="opt">
+          <legend>Shade <span data-opt-value>Sand</span></legend>
+          <div class="swatches">
+            <input type="radio" name="shade" id="c-sand" value="Sand" checked><label for="c-sand" class="swatch" style="--sw:#d8bea5" title="Sand"><span class="visually-hidden">Sand</span></label>
+            <input type="radio" name="shade" id="c-espresso" value="Espresso"><label for="c-espresso" class="swatch" style="--sw:#6a4a3b" title="Espresso"><span class="visually-hidden">Espresso</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Choose bundle <span data-opt-value>1× Wrap</span></legend>
+          <div class="opt-cards">
+            <input type="radio" name="bundle" id="p1" value="1× Wrap" data-price="3999" data-compare="5999" checked>
+            <label for="p1" class="opt-card"><span class="opt-card__name">1× Contour Lift Wrap<small>The effortless start</small></span><span class="opt-card__price">$39.99<s>$59.99</s></span></label>
+            <input type="radio" name="bundle" id="p2" value="2× Duo Pack" data-price="6798" data-compare="11998">
+            <label for="p2" class="opt-card"><span class="opt-card__flag">Popular</span><span class="opt-card__name">2× Contour Lift Wrap<small>One to wear, one to wash</small></span><span class="opt-card__price">$67.98<s>$119.98</s></span></label>
+            <input type="radio" name="bundle" id="p3" value="Ritual Set" data-price="7999" data-compare="10997">
+            <label for="p3" class="opt-card"><span class="opt-card__flag">Best Value</span><span class="opt-card__name">The Ritual Set<small>Wrap + Lymphatic Brush + Guide</small></span><span class="opt-card__price">$79.99<s>$109.97</s></span></label>
+          </div>
+        </fieldset>
+
+        <form data-product-form data-price="3999" data-compare="5999" data-title="Contour Lift Wrap" data-image="../assets/adl-wrap.jpg">
+          <input type="hidden" name="id" value="wrap">
+          <div class="buy">
+            <div class="qty"><button type="button" data-qty-step="-1" aria-label="Decrease"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" value="1" min="1" data-qty aria-label="Quantity"><button type="button" data-qty-step="1" aria-label="Increase"><svg class="i"><use href="#i-plus"/></svg></button></div>
+            <button type="submit" class="btn btn-atc" data-atc><span data-atc-label data-label="Add to cart" data-soldout="Sold out">Add to cart</span><span class="sep"></span><span data-atc-total>$39.99</span></button>
+          </div>
+          <div class="express"><button type="button" class="btn-shoppay">Buy with <b>Shop Pay</b></button><a href="#reviews" class="more-pay">More payment options</a></div>
+        </form>
+
+        <div class="eta" data-eta data-cutoff="14" data-days="2"><span class="live-dot"></span><span>Order within <b data-eta-time>–</b> and receive your delivery by <b data-eta-date>–</b></span></div>
+        <div class="trust">
+          <div><svg class="i"><use href="#i-truck"/></svg>Free shipping<br>over $49</div>
+          <div><svg class="i"><use href="#i-shield"/></svg>30-day<br>money-back</div>
+          <div><svg class="i"><use href="#i-lock"/></svg>Secure<br>checkout</div>
+        </div>
+
+        <div class="acc">
+          <details open><summary>Description<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Designed for anyone seeking calmer, more defined contours without invasive appointments. The ergonomic V-band wraps smoothly beneath chin and jaw for gentle, uniform support.</p></div></details>
+          <details><summary>How to wear<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><ul><li>Cleanse skin and optionally prep with the brush and botanical oil</li><li>Position the wrap smoothly beneath your chin and secure over the ears</li><li>Wear 20–30 minutes daily or comfortably overnight</li></ul></div></details>
+          <details><summary>Materials &amp; Care<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Breathable, silky performance knit with an elastic contour core. Hand wash cool at 30 °C and air dry flat.</p></div></details>
+          <details><summary>Shipping &amp; Returns<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Dispatched in 1–3 business days, free shipping over $49. Backed by our 30-day risk-free guarantee.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section why">
+    <div class="wrap">
+      <div class="sec-head" style="justify-content:center;text-align:center"><div class="reveal"><span class="eyebrow eyebrow--plain">Why It Works</span><h2 class="h2">Considered down to the <em>finest detail.</em></h2></div></div>
+      <div class="why__grid">
+        <div class="why__col">
+          <div class="why__item reveal"><svg class="i"><use href="#i-feather"/></svg><h3>Featherlight</h3><p>So comfortable you forget you are wearing it — made for quiet evenings or restful sleep.</p></div>
+          <div class="why__item reveal" style="--d:.1s"><svg class="i"><use href="#i-drop"/></svg><h3>Skin-gentle</h3><p>Breathable weave that wicks moisture and stays kind to delicate or sensitive skin.</p></div>
+        </div>
+        <div class="why__img reveal-img"><img src="../assets/adl-model-wrap.jpg" alt="Contour Lift Wrap in daily ritual" width="800" height="1080" loading="lazy"></div>
+        <div class="why__col why__col--r">
+          <div class="why__item reveal"><svg class="i"><use href="#i-clock"/></svg><h3>Ten minutes daily</h3><p>A small calm ritual that fits seamlessly into your routine — no bookings, no fuss.</p></div>
+          <div class="why__item reveal" style="--d:.1s"><svg class="i"><use href="#i-leaf"/></svg><h3>Balanced lift</h3><p>The ergonomic V-contour distributes even, gentle support across chin and jaw.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="reveal"><span class="eyebrow">How To Use</span><h2 class="h2">Effortless by <em>design.</em></h2></div><p class="lede reveal">Three calm steps that turn every evening into a restorative ritual.</p></div>
+      <div class="how__grid">
+        <div class="how__item reveal"><div class="how__img"><img src="../assets/adl-ritual.jpg" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">2 Minutes</span><h3>Prepare</h3><p>Cleanse skin and massage jawline and neck gently with brush and golden oil.</p></div></div>
+        <div class="how__item reveal" style="--d:.1s"><div class="how__img"><img src="../assets/adl-wrap-detail.jpg" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">30 Seconds</span><h3>Position</h3><p>Place the wrap under your chin and fasten comfortably above — snug, never tight.</p></div></div>
+        <div class="how__item reveal" style="--d:.2s"><div class="how__img"><img src="../assets/adl-model-wrap.jpg" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">20–30 Minutes</span><h3>Unwind</h3><p>Read, exhale, or drift to sleep while the wrap holds gentle alignment.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="justify-content:center;text-align:center"><div class="reveal"><span class="eyebrow eyebrow--plain">The Difference</span><h2 class="h2">Why <em>AsadDevLabs?</em></h2></div></div>
+      <div class="compare reveal">
+        <table>
+          <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col" class="is-us">ASADDEVLABS</th><th scope="col">In-Clinic<br>Treatment</th><th scope="col">Generic<br>Straps</th></tr></thead>
+          <tbody>
+            <tr><td>Needle-free &amp; non-invasive</td><td class="is-us yes"><svg class="i"><use href="#i-check"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td><td class="yes"><svg class="i"><use href="#i-check"/></svg></td></tr>
+            <tr><td>At home in ten minutes</td><td class="is-us yes"><svg class="i"><use href="#i-check"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td><td class="yes"><svg class="i"><use href="#i-check"/></svg></td></tr>
+            <tr><td>Breathable, skin-gentle knit</td><td class="is-us yes"><svg class="i"><use href="#i-check"/></svg></td><td>—</td><td class="no"><svg class="i"><use href="#i-close"/></svg></td></tr>
+            <tr><td>Includes 30-day ritual guide</td><td class="is-us yes"><svg class="i"><use href="#i-check"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td></tr>
+            <tr><td>30-day money-back guarantee</td><td class="is-us yes"><svg class="i"><use href="#i-check"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td><td class="no"><svg class="i"><use href="#i-close"/></svg></td></tr>
+            <tr><td>Price</td><td class="is-us"><b>from $39.99</b></td><td>$300+</td><td>varies</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" style="background:var(--c-bone)">
+    <div class="wrap rv">
+      <div class="rv__sum reveal">
+        <span class="eyebrow">Reviews</span>
+        <div class="rv__score" style="margin-top:24px">4.9<small>/5</small></div>
+        <span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+        <p class="rv__count">Based on 2,418 verified reviews</p>
+        <div class="bars">
+          <div class="bar">5★<div class="bar__track"><span style="--w:90%"></span></div>90%</div>
+          <div class="bar">4★<div class="bar__track"><span style="--w:8%"></span></div>8%</div>
+          <div class="bar">3★<div class="bar__track"><span style="--w:1%"></span></div>1%</div>
+          <div class="bar">2★<div class="bar__track"><span style="--w:1%"></span></div>1%</div>
+          <div class="bar">1★<div class="bar__track"><span style="--w:0%"></span></div>0%</div>
+        </div>
+        <a href="#reviews" class="btn btn--ghost btn--block">Write a review</a>
+      </div>
+      <div class="rv__list">
+        <article class="rv-item reveal"><div><div class="rv-item__head"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>Hannah M.</b><span class="verified"><svg class="i"><use href="#i-verified"/></svg>Verified</span><time>3 days ago</time></div><h3>My new evening essential</h3><p>I wear it every evening while reading. Three weeks in, my jawline feels calmer and I genuinely love side-profile photos again.</p></div><div class="rv-item__img"><img src="../assets/adl-review-1.jpg" alt="" width="224" height="280" loading="lazy"></div></article>
+        <article class="rv-item reveal"><div><div class="rv-item__head"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>Claire R.</b><span class="verified"><svg class="i"><use href="#i-verified"/></svg>Verified</span><time>1 week ago</time></div><h3>Elevated and effortless</h3><p>The knit is unbelievably soft with zero pressure points. Even the unboxing feels like a small luxury.</p></div><div class="rv-item__img"><img src="../assets/adl-review-2.jpg" alt="" width="224" height="280" loading="lazy"></div></article>
+        <article class="rv-item reveal"><div><div class="rv-item__head"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>Nadia S.</b><span class="verified"><svg class="i"><use href="#i-verified"/></svg>Verified</span><time>2 weeks ago</time></div><h3>Finally needle-free</h3><p>I never wanted clinic appointments. The Ritual Set gave me a calming routine that I actually look forward to.</p></div><div class="rv-item__img"><img src="../assets/adl-review-3.jpg" alt="" width="224" height="280" loading="lazy"></div></article>
+        <article class="rv-item reveal"><div><div class="rv-item__head"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>Maya T.</b><span class="verified"><svg class="i"><use href="#i-verified"/></svg>Verified</span><time>3 weeks ago</time></div><h3>Fast delivery, thoughtful care</h3><p>Arrived in two days, and my sizing question was answered within hours. Effortless from start to finish.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq__grid">
+      <div class="reveal"><span class="eyebrow">FAQ</span><h2 class="h2" style="margin:22px 0 24px">Frequently asked <em>questions.</em></h2><p class="lede">Still curious? Write to us anytime — we are always happy to help.</p><a href="mailto:asadlawliet@gmail.com" class="link-arrow" style="margin-top:20px">Contact us <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="acc acc--lg reveal" style="margin-top:0;--d:.1s">
+        <details><summary>How long should I wear the wrap?<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>We recommend 20–30 minutes daily. Many customers also wear it comfortably overnight.</p></div></details>
+        <details><summary>When will I notice results?<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Every face is unique. Most customers notice a calmer, more defined feel after 2–4 weeks of consistent daily use.</p></div></details>
+        <details><summary>Is it suitable for sensitive skin?<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Yes. The breathable weave is soft, moisture-wicking, and gentle on sensitive skin.</p></div></details>
+        <details><summary>Can I wash the wrap?<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Yes, hand wash cool at 30 °C and lay flat to air dry.</p></div></details>
+        <details><summary>How does the 30-day guarantee work?<svg class="i"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Try your ritual for 30 days. If you are not delighted, email us and we will issue a full refund.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div class="reveal"><span class="eyebrow">Complete Your Ritual</span><h2 class="h2">Paired to <em>perfection.</em></h2></div><a href="index.html#collection" class="link-arrow reveal">View all <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="grid-products">
+        <article class="card reveal"><a href="product.html" class="card__media"><img src="../assets/adl-brush.jpg" alt="Lymphatic Facial Brush" width="800" height="1000" loading="lazy"><img src="../assets/adl-ritual.jpg" alt="" width="800" height="1000" loading="lazy"></a><button type="button" class="card__quick" data-quick-add data-id="brush" data-title="Lymphatic Facial Brush" data-price="2999" data-image="../assets/adl-brush.jpg"><svg class="i"><use href="#i-plus"/></svg>Add to cart</button><div class="card__info"><div class="card__row"><h3 class="card__title"><a href="product.html">Lymphatic Facial Brush</a></h3><span class="price">$29.99</span></div><span class="card__sub">Gentle drainage</span></div></article>
+        <article class="card reveal" style="--d:.08s"><a href="product.html" class="card__media"><span class="card__badge card__badge--sale">−22%</span><img src="../assets/adl-oil.jpg" alt="Golden Radiance Oil" width="800" height="1000" loading="lazy"><img src="../assets/adl-texture.jpg" alt="" width="800" height="1000" loading="lazy"></a><button type="button" class="card__quick" data-quick-add data-id="oil" data-title="Golden Radiance Oil" data-price="3499" data-image="../assets/adl-oil.jpg"><svg class="i"><use href="#i-plus"/></svg>Add to cart</button><div class="card__info"><div class="card__row"><h3 class="card__title"><a href="product.html">Golden Radiance Oil</a></h3><span class="price">$34.99<s>$44.99</s></span></div><span class="card__sub">Glides. Nourishes. Glows.</span></div></article>
+        <article class="card reveal" style="--d:.16s"><a href="product.html" class="card__media"><img src="../assets/adl-ebook.jpg" alt="The AsadDevLabs Ritual digital guide" width="800" height="1000" loading="lazy"></a><button type="button" class="card__quick" data-quick-add data-id="ebook" data-title="The AsadDevLabs Ritual — Digital Guide" data-price="1999" data-image="../assets/adl-ebook.jpg"><svg class="i"><use href="#i-plus"/></svg>Add to cart</button><div class="card__info"><div class="card__row"><h3 class="card__title"><a href="product.html">The AsadDevLabs Ritual</a></h3><span class="price">$19.99<s>$29.99</s></span></div><span class="card__sub">Digital Guide · Instant Access</span></div></article>
+        <article class="card reveal" style="--d:.24s"><a href="product.html" class="card__media"><img src="../assets/adl-kabuki.jpg" alt="Dome Kabuki Brush" width="800" height="1000" loading="lazy"></a><button type="button" class="card__quick" data-quick-add data-id="kabuki" data-title="Dome Kabuki Brush" data-price="2499" data-image="../assets/adl-kabuki.jpg"><svg class="i"><use href="#i-plus"/></svg>Add to cart</button><div class="card__info"><div class="card__row"><h3 class="card__title"><a href="product.html">Dome Kabuki Brush</a></h3><span class="price">$24.99</span></div><span class="card__sub">For a seamless finish</span></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-atc" aria-hidden="true">
+  <div class="sticky-atc__in">
+    <img src="../assets/adl-wrap.jpg" alt="" width="52" height="52">
+    <div><div class="sticky-atc__t">Contour Lift Wrap</div><div class="sticky-atc__p"><span data-price-now>$39.99</span> · ★ 4.9 (2,418)</div></div>
+    <button type="button" class="btn" data-sticky-buy tabindex="-1">Add to cart <svg class="i"><use href="#i-arrow"/></svg></button>
+  </div>
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <span class="logo"><svg class="logo__mark" fill="none" stroke="currentColor" stroke-width="1.1"><use href="#logo-mark"/></svg><span class="logo__word">ASADDEVLABS</span></span>
+        <p>Gentle sculpting rituals for a visibly defined jawline — no needles, no downtime. Crafted with care by AsadDevLabs.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="index.html#collection">All Products</a></li><li><a href="product.html">Contour Lift Wrap</a></li><li><a href="index.html#collection">Lymphatic Brush</a></li><li><a href="index.html#collection">Golden Oil</a></li><li><a href="index.html#collection">Digital Guide</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#reviews">Reviews</a></li><li><a href="index.html">Shipping</a></li><li><a href="index.html">30-Day Guarantee</a></li><li><a href="mailto:asadlawliet@gmail.com">Contact</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="https://www.asaddevlabs.site/" target="_blank" rel="noopener">AsadDevLabs</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Returns</a></li></ul></div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© 2026 AsadDevLabs · asadlawliet@gmail.com</span>
+      <div class="pay"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Shop Pay</span></div>
+    </div>
+  </div>
+  <div class="ftr__word" aria-hidden="true">ASADDEVLABS</div>
+</footer>
+
+<div class="drawer-scrim"></div>
+<aside class="mnav" aria-label="Menu">
+  <button type="button" class="hdr__icon" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <nav class="mnav__links"><a href="index.html#collection">Shop</a><a href="product.html">Bestseller</a><a href="index.html#ritual">The Ritual</a><a href="index.html#philosophy">About</a><a href="https://www.asaddevlabs.site/" target="_blank" rel="noopener">AsadDevLabs</a></nav>
+  <div class="mnav__foot">asadlawliet@gmail.com</div>
+</aside>
+<aside class="cart-drawer" aria-label="Your bag" data-free-shipping="4900" data-empty="Your bag is currently empty.">
+  <div class="cart-drawer__head"><h2 class="cart-drawer__title">Your bag</h2><button type="button" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="cart-drawer__ship"><span data-ship-msg></span><div class="cart-drawer__bar"><span></span></div></div>
+  <div class="cart-drawer__body"></div>
+  <div class="cart-drawer__foot">
+    <div class="cart-drawer__total"><span>Subtotal</span><span data-cart-total>$0.00</span></div>
+    <a href="#" class="btn btn--block">Checkout <svg class="i"><use href="#i-lock"/></svg></a>
+    <p class="cart-drawer__note">Taxes included · Shipping calculated at checkout</p>
+  </div>
+</aside>
+<div class="toast" role="status"></div>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>

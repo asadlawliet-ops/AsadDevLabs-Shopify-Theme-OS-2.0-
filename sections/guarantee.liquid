@@ -1,0 +1,29 @@
+<section class="section guarantee">
+  <div class="wrap">
+    <div class="guarantee__seal reveal">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ring-{{ section.id }}" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text textLength="800" lengthAdjust="spacing"><textPath href="#ring-{{ section.id }}">{{ section.settings.ring_text }}</textPath></text></svg>
+      <div class="guarantee__core"><b>{{ section.settings.days }}</b><span>{{ section.settings.days_label }}</span></div>
+    </div>
+    <h2 class="h2 reveal">{{ section.settings.heading }}</h2>
+    <p class="lede reveal">{{ section.settings.text }}</p>
+    {%- if section.settings.button != blank -%}
+      <a href="{{ section.settings.link | default: '#product' }}"{% if section.settings.link == blank %} data-switch-view="product"{% endif %} class="btn btn--ghost reveal">{{ section.settings.button }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee",
+  "settings": [
+    { "type": "text", "id": "ring_text", "label": "Ring text", "default": "Love your results or your money back · 30-day guarantee ·" },
+    { "type": "text", "id": "days", "label": "Number", "default": "30" },
+    { "type": "text", "id": "days_label", "label": "Number label", "default": "Days" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your results — <em>or your money back.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Experience the AsadDevLabs ritual at your own pace for 30 days. If you are not delighted, send us a note for a full refund — no questions asked." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Try risk-free" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Guarantee" }]
+}
+{% endschema %}

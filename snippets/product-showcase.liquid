@@ -1,0 +1,179 @@
+{% doc %}
+Renders the full editorial product detail showcase when a store has zero products yet.
+@example
+{% render 'product-showcase' %}
+{% enddoc %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="{{ 'product.breadcrumbs' | t }}">
+    <a href="#home" data-switch-view="home">{{ 'product.home' | t }}</a><span>/</span>
+    <a href="#collection" data-switch-view="home">Bestsellers</a><span>/</span>
+    <span aria-current="page">Contour Lift Wrap</span>
+  </nav>
+  <div class="pdp">
+    <div class="gallery-wrap">
+      <div class="gallery">
+        <div class="gallery__item"><span class="gallery__badge">{{ 'product.bestseller' | t }}</span><img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap on travertine stone" width="1200" height="1200" fetchpriority="high"></div>
+        <div class="gallery__item"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap worn in bathroom" width="800" height="1000" loading="lazy"></div>
+        <div class="gallery__item"><img src="{{ 'adl-wrap-detail.jpg' | asset_url }}" alt="Breathable knit and ear-contour detail" width="800" height="1000" loading="lazy"></div>
+        <div class="gallery__item"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="Preparation step with wooden sculpting tool" width="800" height="1000" loading="lazy"></div>
+        <div class="gallery__item"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="Radiant portrait after daily ritual" width="800" height="1000" loading="lazy"></div>
+      </div>
+      <span class="gallery__count">1 / 5</span>
+    </div>
+
+    <div class="pinfo">
+      <a href="#reviews" class="pinfo__rating">{% render 'stars' %}<span><b>4.9</b> · <u>{{ 'product.reviews_count' | t: count: '2,418' }}</u></span></a>
+      <h1 class="pinfo__title">Contour Lift <em>Wrap</em></h1>
+      <p class="pinfo__sub">Breathable sculpting wrap for chin &amp; jawline</p>
+      <div class="pinfo__price"><span class="now" data-price-now>$39.99</span><s data-price-compare>$59.99</s><span class="save" data-price-save>Save 33%</span><span class="pinfo__tax">{{ 'product.tax_included' | t }}</span></div>
+      <p class="pinfo__desc">Soft, even compression for a visibly more defined jawline — without needles or clinic visits. Featherlight, breathable, and comfortable enough to wear while reading, resting, or overnight.</p>
+      <ul class="benefits">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Supports chin &amp; jawline contour</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Breathable, skin-gentle weave</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Customizable hook-and-loop fit</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Includes 30-day ritual guide</li>
+      </ul>
+
+      <fieldset class="opt">
+        <legend>Shade <span data-opt-value>Sand</span></legend>
+        <div class="swatches">
+          <input type="radio" name="sc-shade" id="sc-sand" value="Sand" checked><label for="sc-sand" class="swatch" style="--sw:#d8bea5" title="Sand"><span class="visually-hidden">Sand</span></label>
+          <input type="radio" name="sc-shade" id="sc-espresso" value="Espresso"><label for="sc-espresso" class="swatch" style="--sw:#6a4a3b" title="Espresso"><span class="visually-hidden">Espresso</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend>Choose bundle <span data-opt-value>1× Wrap</span></legend>
+        <div class="opt-cards">
+          <input type="radio" name="sc-bundle" id="sc-p1" value="1× Wrap" data-price="3999" data-compare="5999" checked>
+          <label for="sc-p1" class="opt-card"><span class="opt-card__name">1× Contour Lift Wrap<small>The effortless start</small></span><span class="opt-card__price">$39.99<s>$59.99</s></span></label>
+          <input type="radio" name="sc-bundle" id="sc-p2" value="2× Duo Pack" data-price="6798" data-compare="11998">
+          <label for="sc-p2" class="opt-card"><span class="opt-card__flag">Popular</span><span class="opt-card__name">2× Contour Lift Wrap<small>One to wear, one to wash</small></span><span class="opt-card__price">$67.98<s>$119.98</s></span></label>
+          <input type="radio" name="sc-bundle" id="sc-p3" value="Ritual Set" data-price="7999" data-compare="10997">
+          <label for="sc-p3" class="opt-card"><span class="opt-card__flag">Best Value</span><span class="opt-card__name">The Ritual Set<small>Wrap + Lymphatic Brush + Guide</small></span><span class="opt-card__price">$79.99<s>$109.97</s></span></label>
+        </div>
+      </fieldset>
+
+      <form data-product-form data-price="3999" data-compare="5999" data-title="Contour Lift Wrap" data-image="{{ 'adl-wrap.jpg' | asset_url }}">
+        <input type="hidden" name="id" value="wrap">
+        <div class="buy">
+          <div class="qty"><button type="button" data-qty-step="-1" aria-label="{{ 'product.decrease' | t }}"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><input type="number" value="1" min="1" data-qty aria-label="{{ 'product.quantity' | t }}"><button type="button" data-qty-step="1" aria-label="{{ 'product.increase' | t }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <button type="submit" class="btn btn-atc" data-atc><span data-atc-label data-label="{{ 'general.add_to_cart' | t }}" data-soldout="{{ 'general.sold_out' | t }}">{{ 'general.add_to_cart' | t }}</span><span class="sep"></span><span data-atc-total>$39.99</span></button>
+        </div>
+        <div class="express"><button type="button" class="btn-shoppay">Buy with <b>Shop Pay</b></button><a href="#reviews" class="more-pay">More payment options</a></div>
+      </form>
+
+      <div class="eta" data-eta data-cutoff="14" data-days="2"><span class="live-dot"></span><span>{{ 'product.eta_html' | t }}</span></div>
+      <div class="trust">
+        <div><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping<br>over $49</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>30-day<br>money-back</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Secure<br>checkout</div>
+      </div>
+
+      <div class="acc">
+        <details open><summary>{{ 'product.description' | t }}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Designed for anyone seeking calmer, more defined contours without invasive appointments. The ergonomic V-band wraps smoothly beneath chin and jaw for gentle, uniform support.</p></div></details>
+        <details><summary>How to wear<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><ul><li>Cleanse skin and optionally prep with the brush and botanical oil</li><li>Position the wrap smoothly beneath your chin and secure over the ears</li><li>Wear 20–30 minutes daily or comfortably overnight</li></ul></div></details>
+        <details><summary>Materials &amp; Care<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Breathable, silky performance knit with an elastic contour core. Hand wash cool at 30 °C and air dry flat.</p></div></details>
+        <details><summary>Shipping &amp; Returns<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Dispatched in 1–3 business days, free shipping over $49. Backed by our 30-day risk-free guarantee.</p></div></details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section why">
+  <div class="wrap">
+    <div class="sec-head sec-head--center"><div class="reveal"><span class="eyebrow eyebrow--plain">Why It Works</span><h2 class="h2">Considered down to the <em>finest detail.</em></h2></div></div>
+    <div class="why__grid">
+      <div class="why__col">
+        <div class="why__item reveal"><svg class="i" aria-hidden="true"><use href="#i-feather"/></svg><h3>Featherlight</h3><p>So comfortable you forget you are wearing it — made for quiet evenings or restful sleep.</p></div>
+        <div class="why__item reveal" style="--d:.1s"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg><h3>Skin-gentle</h3><p>Breathable weave that wicks moisture and stays kind to delicate or sensitive skin.</p></div>
+      </div>
+      <div class="why__img reveal-img"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap in daily ritual" width="800" height="1080" loading="lazy"></div>
+      <div class="why__col why__col--r">
+        <div class="why__item reveal"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Ten minutes daily</h3><p>A small calm ritual that fits seamlessly into your routine — no bookings, no fuss.</p></div>
+        <div class="why__item reveal" style="--d:.1s"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Balanced lift</h3><p>The ergonomic V-contour distributes even, gentle support across chin and jaw.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div class="reveal"><span class="eyebrow">How To Use</span><h2 class="h2">Effortless by <em>design.</em></h2></div><p class="lede reveal">Three calm steps that turn every evening into a restorative ritual.</p></div>
+    <div class="how__grid">
+      <div class="how__item reveal"><div class="how__img"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">2 Minutes</span><h3>Prepare</h3><p>Cleanse skin and massage jawline and neck gently with brush and golden oil.</p></div></div>
+      <div class="how__item reveal" style="--d:.1s"><div class="how__img"><img src="{{ 'adl-wrap-detail.jpg' | asset_url }}" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">30 Seconds</span><h3>Position</h3><p>Place the wrap under your chin and fasten comfortably above — snug, never tight.</p></div></div>
+      <div class="how__item reveal" style="--d:.2s"><div class="how__img"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="700" height="875" loading="lazy"></div><div><span class="how__time">20–30 Minutes</span><h3>Unwind</h3><p>Read, exhale, or drift to sleep while the wrap holds gentle alignment.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="sec-head sec-head--center"><div class="reveal"><span class="eyebrow eyebrow--plain">The Difference</span><h2 class="h2">Why <em>AsadDevLabs?</em></h2></div></div>
+    <div class="compare reveal">
+      <table>
+        <thead><tr><th scope="col"><span class="visually-hidden">{{ 'product.feature' | t }}</span></th><th scope="col" class="is-us">ASADDEVLABS</th><th scope="col">In-Clinic<br>Treatment</th><th scope="col">Generic<br>Straps</th></tr></thead>
+        <tbody>
+          <tr><td>Needle-free &amp; non-invasive</td><td class="is-us yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td><td class="yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td></tr>
+          <tr><td>At home in ten minutes</td><td class="is-us yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td><td class="yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Breathable, skin-gentle knit</td><td class="is-us yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td><td>—</td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td></tr>
+          <tr><td>Includes 30-day ritual guide</td><td class="is-us yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td></tr>
+          <tr><td>30-day money-back guarantee</td><td class="is-us yes"><svg class="i" aria-label="{{ 'general.yes' | t }}"><use href="#i-check"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td><td class="no"><svg class="i" aria-label="{{ 'general.no' | t }}"><use href="#i-close"/></svg></td></tr>
+          <tr><td>Price</td><td class="is-us"><b>from $39.99</b></td><td>$300+</td><td>varies</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bone" id="reviews">
+  <div class="wrap rv">
+    <div class="rv__sum reveal">
+      <span class="eyebrow">Reviews</span>
+      <div class="rv__score">4.9<small>/5</small></div>
+      {% render 'stars' %}
+      <p class="rv__count">Based on 2,418 verified reviews</p>
+      <div class="bars">
+        <div class="bar">5★<div class="bar__track"><span style="--w:90%"></span></div>90%</div>
+        <div class="bar">4★<div class="bar__track"><span style="--w:8%"></span></div>8%</div>
+        <div class="bar">3★<div class="bar__track"><span style="--w:1%"></span></div>1%</div>
+        <div class="bar">2★<div class="bar__track"><span style="--w:1%"></span></div>1%</div>
+        <div class="bar">1★<div class="bar__track"><span style="--w:0%"></span></div>0%</div>
+      </div>
+      <a href="#reviews" class="btn btn--ghost btn--block">Write a review</a>
+    </div>
+    <div class="rv__list">
+      <article class="rv-item reveal"><div><div class="rv-item__head">{% render 'stars' %}<b>Hannah M.</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified_short' | t }}</span><time>3 days ago</time></div><h3>My new evening essential</h3><p>I wear it every evening while reading. Three weeks in, my jawline feels calmer and I genuinely love side-profile photos again.</p></div><div class="rv-item__img"><img src="{{ 'adl-review-1.jpg' | asset_url }}" alt="" width="224" height="280" loading="lazy"></div></article>
+      <article class="rv-item reveal"><div><div class="rv-item__head">{% render 'stars' %}<b>Claire R.</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified_short' | t }}</span><time>1 week ago</time></div><h3>Elevated and effortless</h3><p>The knit is unbelievably soft with zero pressure points. Even the unboxing feels like a small luxury.</p></div><div class="rv-item__img"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="" width="224" height="280" loading="lazy"></div></article>
+      <article class="rv-item reveal"><div><div class="rv-item__head">{% render 'stars' %}<b>Nadia S.</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified_short' | t }}</span><time>2 weeks ago</time></div><h3>Finally needle-free</h3><p>I never wanted clinic appointments. The Ritual Set gave me a calming routine that I actually look forward to.</p></div><div class="rv-item__img"><img src="{{ 'adl-review-3.jpg' | asset_url }}" alt="" width="224" height="280" loading="lazy"></div></article>
+      <article class="rv-item reveal"><div><div class="rv-item__head">{% render 'stars' %}<b>Maya T.</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified_short' | t }}</span><time>3 weeks ago</time></div><h3>Fast delivery, thoughtful care</h3><p>Arrived in two days, and my sizing question was answered within hours. Effortless from start to finish.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq__grid">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2 faq__title">Frequently asked <em>questions.</em></h2>
+      <p class="lede">Still curious? Write to us anytime — we are always happy to help.</p>
+      <a href="mailto:{{ settings.contact_email | default: 'asadlawliet@gmail.com' }}" class="link-arrow faq__link">{{ 'general.contact' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="acc acc--lg acc--flush reveal" style="--d:.1s">
+      <details><summary>How long should I wear the wrap?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>We recommend 20–30 minutes daily. Many customers also wear it comfortably overnight.</p></div></details>
+      <details><summary>When will I notice results?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Every face is unique. Most customers notice a calmer, more defined feel after 2–4 weeks of consistent daily use.</p></div></details>
+      <details><summary>Is it suitable for sensitive skin?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Yes. The breathable weave is soft, moisture-wicking, and gentle on sensitive skin.</p></div></details>
+      <details><summary>Can I wash the wrap?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Yes, hand wash cool at 30 °C and lay flat to air dry.</p></div></details>
+      <details><summary>How does the 30-day guarantee work?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>Try your ritual for 30 days. If you are not delighted, email us and we will issue a full refund.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<div class="sticky-atc" aria-hidden="true">
+  <div class="sticky-atc__in">
+    <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="60" height="60" loading="lazy">
+    <div><div class="sticky-atc__t">Contour Lift Wrap</div><div class="sticky-atc__p"><span data-price-now>$39.99</span> · ★ 4.9 (2,418)</div></div>
+    <button type="button" class="btn" data-sticky-buy tabindex="-1">{{ 'general.add_to_cart' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</div>

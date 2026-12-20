@@ -1,0 +1,84 @@
+{%- liquid
+  assign brand_name = shop.name
+  if brand_name == blank or brand_name == 'My Store'
+    assign brand_name = 'AsadDevLabs'
+  endif
+-%}
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <a href="{{ routes.root_url }}" data-switch-view="home" aria-label="{{ brand_name }}">{% render 'logo', variant: 'light' %}</a>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <h4>{{ block.settings.heading }}</h4>
+            <ul>
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div>
+          <h4>Collection</h4>
+          <ul>
+            <li><a href="#product" data-switch-view="product">Contour Lift Wrap</a></li>
+            <li><a href="#product" data-switch-view="product">Lymphatic Facial Brush</a></li>
+            <li><a href="#product" data-switch-view="product">Golden Radiance Oil</a></li>
+            <li><a href="#product" data-switch-view="product">The Ritual Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>The Studio</h4>
+          <ul>
+            <li><a href="#philosophy" data-switch-view="home">Our Philosophy</a></li>
+            <li><a href="#ritual" data-switch-view="home">The 10-Minute Ritual</a></li>
+            <li><a href="#collection" data-switch-view="home">Bestsellers</a></li>
+            <li><a href="mailto:{{ settings.contact_email | default: 'asadlawliet@gmail.com' }}">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#product" data-switch-view="product">30-Day Guarantee</a></li>
+            <li><a href="#product" data-switch-view="product">Shipping &amp; Returns</a></li>
+            <li><a href="#product" data-switch-view="product">FAQ</a></li>
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="ftr__bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ brand_name }}{% if settings.contact_email != blank %} · {{ settings.contact_email }}{% endif %}</span>
+      <div class="pay">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag: class: 'pay__icon' }}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  <div class="ftr__word" aria-hidden="true">{{ brand_name | upcase }}</div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Brand text", "default": "Gentle sculpting rituals for a visibly defined jawline — no needles, no downtime. Crafted with care by AsadDevLabs." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

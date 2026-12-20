@@ -1,0 +1,22 @@
+{%- assign items = section.settings.items | split: ',' -%}
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {%- for n in (1..2) -%}
+      <div class="ticker__item">
+        {%- for item in items -%}
+          <span>{{ item | strip }}</span><svg><use href="#i-spark"/></svg>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ticker",
+  "settings": [
+    { "type": "text", "id": "items", "label": "Items (comma separated)", "default": "Needle-Free, Zero Downtime, Ten Minutes a Day, 30-Day Results Guarantee, Designed for Daily Calm" }
+  ],
+  "presets": [{ "name": "Ticker" }]
+}
+{% endschema %}

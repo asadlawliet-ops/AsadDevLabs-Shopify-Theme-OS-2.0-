@@ -1,0 +1,14 @@
+{
+  "current": {
+    "contact_email": "asadlawliet@gmail.com",
+    "free_shipping_threshold": 49,
+    "logo_width": 180
+  },
+  "presets": {
+    "Default": {
+      "contact_email": "asadlawliet@gmail.com",
+      "free_shipping_threshold": 49,
+      "logo_width": 180
+    }
+  }
+}

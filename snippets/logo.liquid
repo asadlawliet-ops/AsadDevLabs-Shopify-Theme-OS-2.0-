@@ -1,0 +1,22 @@
+{% doc %}
+Renders the brand logo: the uploaded theme logo, or the AsadDevLabs monogram with wordmark as fallback.
+@param {string} [variant] - Use 'light' for the footer
+@example
+{% render 'logo' %}
+{% enddoc %}
+{%- liquid
+  assign brand_name = shop.name
+  if brand_name == blank or brand_name == 'My Store'
+    assign brand_name = 'AsadDevLabs'
+  endif
+-%}
+{%- if settings.logo and variant != 'light' -%}
+  {{ settings.logo | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, style: 'height:auto;max-height:none', loading: 'eager' }}
+{%- elsif settings.logo_light and variant == 'light' -%}
+  {{ settings.logo_light | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, style: 'height:auto;max-height:none', loading: 'lazy' }}
+{%- else -%}
+  <span class="logo">
+    <svg class="logo__mark" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span class="logo__word">{{ brand_name | upcase }}</span>
+  </span>
+{%- endif -%}

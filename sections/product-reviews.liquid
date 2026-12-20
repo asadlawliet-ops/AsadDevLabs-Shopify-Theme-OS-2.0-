@@ -1,0 +1,60 @@
+<section class="section section--bone" id="reviews">
+  <div class="wrap rv">
+    <div class="rv__sum reveal">
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <div class="rv__score">{{ section.settings.score }}<small>/5</small></div>
+      {% render 'stars' %}
+      <p class="rv__count">{{ section.settings.count_text }}</p>
+      <div class="bars">
+        {%- assign dist = section.settings.distribution | split: ',' -%}
+        {%- for d in dist -%}
+          {%- assign stars_n = 6 | minus: forloop.index -%}
+          <div class="bar">{{ stars_n }}★<div class="bar__track"><span style="--w:{{ d | strip }}%"></span></div>{{ d | strip }}%</div>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.button != blank -%}<a href="{{ section.settings.link }}" class="btn btn--ghost btn--block">{{ section.settings.button }}</a>{%- endif -%}
+    </div>
+    <div class="rv__list">
+      {%- for block in section.blocks -%}
+        <article class="rv-item reveal" {{ block.shopify_attributes }}>
+          <div>
+            <div class="rv-item__head">{% render 'stars' %}<b>{{ block.settings.name }}</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified_short' | t }}</span><time>{{ block.settings.date }}</time></div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+          {%- if block.settings.image -%}
+            <div class="rv-item__img">{{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}</div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "score", "label": "Score", "default": "4.9" },
+    { "type": "text", "id": "count_text", "label": "Count text", "default": "Based on 2,418 verified reviews" },
+    { "type": "text", "id": "distribution", "label": "Distribution 5★ to 1★ (percent, comma separated)", "default": "90,8,1,1,0" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Write a review" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Hannah M." },
+        { "type": "text", "id": "date", "label": "Date", "default": "3 days ago" },
+        { "type": "text", "id": "title", "label": "Title", "default": "My new evening essential" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "I wear it every evening while reading. Three weeks in, my jawline looks noticeably calmer and more defined." },
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product reviews", "blocks": [{ "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

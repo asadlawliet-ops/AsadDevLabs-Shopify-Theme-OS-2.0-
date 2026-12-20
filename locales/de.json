@@ -1,0 +1,54 @@
+{
+  "general": {
+    "skip_to_content": "Zum Inhalt springen",
+    "announcements": "Ankündigungen",
+    "menu": "Menü",
+    "search": "Suche",
+    "account": "Konto",
+    "close": "Schließen",
+    "scroll": "Scroll",
+    "view_all": "Alle Produkte",
+    "add_to_cart": "In den Warenkorb",
+    "sold_out": "Ausverkauft",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "contact": "Kontakt aufnehmen",
+    "yes": "Ja",
+    "no": "Nein",
+    "password": "Shop-Passwort",
+    "enter": "Öffnen",
+    "enter_with_password": "Mit Passwort eintreten",
+    "404_eyebrow": "Fehler 404",
+    "404_title": "Seite nicht gefunden",
+    "404_subtext": "Die gesuchte Seite existiert leider nicht oder wurde verschoben.",
+    "continue_shopping": "Zur Startseite"
+  },
+  "cart": {
+    "title": "Dein Warenkorb",
+    "empty": "Dein Warenkorb ist noch leer.",
+    "subtotal": "Zwischensumme",
+    "checkout": "Zur Kasse",
+    "note": "Steuern inkl. · Versand wird an der Kasse berechnet"
+  },
+  "product": {
+    "breadcrumbs": "Brotkrumen",
+    "home": "Start",
+    "bestseller": "Bestseller",
+    "reviews_count": "{{ count }} Bewertungen",
+    "tax_included": "inkl. MwSt.",
+    "quantity": "Menge",
+    "decrease": "Weniger",
+    "increase": "Mehr",
+    "description": "Beschreibung",
+    "feature": "Merkmal",
+    "verified": "Verifizierter Kauf",
+    "verified_short": "Verifiziert",
+    "eta_html": "Bestelle innerhalb von <b data-eta-time>–</b> und erhalte deine Lieferung am <b data-eta-date>–</b>"
+  },
+  "newsletter": {
+    "label": "E-Mail",
+    "placeholder": "Deine E-Mail-Adresse",
+    "submit": "Anmelden",
+    "success": "Willkommen im AsadDevLabs Circle."
+  }
+}

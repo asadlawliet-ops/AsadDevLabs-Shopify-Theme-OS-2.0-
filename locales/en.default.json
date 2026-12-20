@@ -1,0 +1,54 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "announcements": "Announcements",
+    "menu": "Menu",
+    "search": "Search",
+    "account": "Account",
+    "close": "Close",
+    "scroll": "Scroll",
+    "view_all": "View all",
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "previous": "Previous",
+    "next": "Next",
+    "contact": "Contact us",
+    "yes": "Yes",
+    "no": "No",
+    "password": "Password",
+    "enter": "Enter",
+    "enter_with_password": "Enter using password",
+    "404_eyebrow": "Error 404",
+    "404_title": "Page not found",
+    "404_subtext": "The page you requested does not exist or has been moved.",
+    "continue_shopping": "Go to homepage"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is currently empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "note": "Taxes included · Shipping calculated at checkout"
+  },
+  "product": {
+    "breadcrumbs": "Breadcrumbs",
+    "home": "Home",
+    "bestseller": "Bestseller",
+    "reviews_count": "{{ count }} reviews",
+    "tax_included": "Tax included",
+    "quantity": "Quantity",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "description": "Description",
+    "feature": "Feature",
+    "verified": "Verified purchase",
+    "verified_short": "Verified",
+    "eta_html": "Order within <b data-eta-time>–</b> and receive your delivery by <b data-eta-date>–</b>"
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Enter your email address",
+    "submit": "Subscribe",
+    "success": "Welcome to the AsadDevLabs Circle."
+  }
+}

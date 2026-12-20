@@ -1,0 +1,60 @@
+{% doc %}
+Renders a premium product card with hover image swap and quick add.
+@param {product} product - The product to render
+@param {number} [delay] - Reveal animation delay in seconds
+@example
+{% render 'product-card', product: product, delay: 0.1 %}
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round
+  endif
+-%}
+<article class="card reveal" style="--d:{{ delay | default: 0 }}s">
+  <a href="{{ product.url }}" class="card__media">
+    {%- if on_sale -%}
+      <span class="card__badge card__badge--sale">−{{ pct }} %</span>
+    {%- elsif product.tags contains 'bestseller' -%}
+      <span class="card__badge">{{ 'product.bestseller' | t }}</span>
+    {%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1100px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: product.title }}
+      {%- if product.media[1] -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1100px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </a>
+  {%- if variant.available -%}
+    <button
+      type="button"
+      class="card__quick"
+      data-quick-add
+      data-id="{{ variant.id }}"
+      data-title="{{ product.title | escape }}"
+      data-price="{{ variant.price }}"
+      data-image="{{ product.featured_media | image_url: width: 200 }}"
+    >
+      <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}
+    </button>
+  {%- endif -%}
+  <div class="card__info">
+    {%- if product.metafields.reviews.rating.value != blank -%}
+      <div class="card__rating">{% render 'stars' %}{{ product.metafields.reviews.rating_count }}</div>
+    {%- endif -%}
+    <div class="card__row">
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      <span class="price">
+        {{- product.price | money -}}
+        {%- if on_sale -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+      </span>
+    </div>
+    {%- if product.type != blank -%}
+      <span class="card__sub">{{ product.type }}</span>
+    {%- endif -%}
+  </div>
+</article>

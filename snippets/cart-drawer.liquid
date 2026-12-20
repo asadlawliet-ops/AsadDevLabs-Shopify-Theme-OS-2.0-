@@ -1,0 +1,26 @@
+{% doc %}
+Renders the slide-out cart drawer, mobile navigation scrim and checkout link.
+@example
+{% render 'cart-drawer' %}
+{% enddoc %}
+<div class="drawer-scrim"></div>
+<aside
+  class="cart-drawer"
+  aria-label="{{ 'cart.title' | t }}"
+  data-free-shipping="{{ settings.free_shipping_threshold | times: 100 }}"
+  data-empty="{{ 'cart.empty' | t }}"
+>
+  <div class="cart-drawer__head">
+    <h2 class="cart-drawer__title">{{ 'cart.title' | t }}</h2>
+    <button type="button" data-close aria-label="{{ 'general.close' | t }}"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cart-drawer__ship"><span data-ship-msg></span><div class="cart-drawer__bar"><span></span></div></div>
+  <div class="cart-drawer__body"></div>
+  <div class="cart-drawer__foot">
+    <div class="cart-drawer__total"><span>{{ 'cart.subtotal' | t }}</span><span data-cart-total>{{ cart.total_price | money }}</span></div>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn--block">{{ 'cart.checkout' | t }} <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></button>
+    </form>
+    <p class="cart-drawer__note">{{ 'cart.note' | t }}</p>
+  </div>
+</aside>

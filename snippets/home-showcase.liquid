@@ -1,0 +1,215 @@
+{% doc %}
+Renders the full editorial homepage showcase when a store has zero products yet.
+@example
+{% render 'home-showcase' %}
+{% enddoc %}
+<section class="hero">
+  <div class="hero__media"><img src="{{ 'adl-hero.jpg' | asset_url }}" alt="Editorial portrait in warm sunlit travertine plaster" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="wrap hero__inner">
+    <div class="hero__content">
+      <span class="eyebrow hero__fade" style="--d:.1s">The At-Home Contour Ritual</span>
+      <h1 class="display hero__title">
+        <span class="line"><span style="--d:.25s">Your face,</span></span>
+        <span class="line"><span style="--d:.4s">quietly</span></span>
+        <span class="line"><span style="--d:.55s"><em>refined.</em></span></span>
+      </h1>
+      <p class="lede hero__fade" style="--d:.9s">Visibly lifted contours without needles or clinics. Gentle daily rituals designed to fit real life: ten calm minutes, entirely yours.</p>
+      <div class="hero__ctas hero__fade" style="--d:1.05s">
+        <a href="#product" data-switch-view="product" class="btn">Explore the ritual <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#collection" class="btn btn--ghost">Shop bestsellers</a>
+      </div>
+    </div>
+    <div class="hero__foot hero__fade" style="--d:1.3s">
+      <div class="proof">
+        <div class="proof__faces"><img src="{{ 'adl-review-1.jpg' | asset_url }}" alt="" width="38" height="38"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="" width="38" height="38"><img src="{{ 'adl-review-3.jpg' | asset_url }}" alt="" width="38" height="38"></div>
+        <div>{% render 'stars' %}<br><strong>4.9 / 5</strong> · Trusted by 12,000+ daily ritualists</div>
+      </div>
+      <span class="scroll-cue">Scroll</span>
+      <a href="#product" data-switch-view="product" class="hero__card">
+        <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64">
+        <div><small>No. 01 — Bestseller</small><span>Contour Lift Wrap</span></div>
+        <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__item"><span>Needle-Free</span><svg><use href="#i-spark"/></svg><span>Zero Downtime</span><svg><use href="#i-spark"/></svg><span>Ten Minutes a Day</span><svg><use href="#i-spark"/></svg><span>30-Day Results Guarantee</span><svg><use href="#i-spark"/></svg><span>Designed for Daily Calm</span><svg><use href="#i-spark"/></svg></div>
+    <div class="ticker__item"><span>Needle-Free</span><svg><use href="#i-spark"/></svg><span>Zero Downtime</span><svg><use href="#i-spark"/></svg><span>Ten Minutes a Day</span><svg><use href="#i-spark"/></svg><span>30-Day Results Guarantee</span><svg><use href="#i-spark"/></svg><span>Designed for Daily Calm</span><svg><use href="#i-spark"/></svg></div>
+  </div>
+</div>
+
+<section class="section manifesto" id="philosophy">
+  <div class="wrap">
+    <span class="eyebrow eyebrow--plain reveal">Our Philosophy</span>
+    <p class="manifesto__text reveal" style="--d:.1s">We believe <em>radiance</em> should never feel forced <span class="pill-img"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span> — it is gently shaped through rituals <span class="pill-img"><img src="{{ 'adl-texture.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span> that bring you back to feeling <em>unmistakably you.</em></p>
+    <span class="manifesto__sign reveal" style="--d:.2s">— Crafted by AsadDevLabs</span>
+  </div>
+</section>
+
+<section class="section section--flush" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">The Collection</span><h2 class="h2">Bestsellers, <br>made to <em>sculpt.</em></h2></div>
+      <a href="#product" data-switch-view="product" class="link-arrow reveal">{{ 'general.view_all' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="grid-products">
+      <article class="card reveal">
+        <a href="#product" data-switch-view="product" class="card__media"><span class="card__badge">{{ 'product.bestseller' | t }}</span><img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap" width="800" height="1000" loading="lazy"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
+        <button type="button" class="card__quick" data-quick-add data-id="wrap" data-title="Contour Lift Wrap" data-variant="Sand" data-price="3999" data-image="{{ 'adl-wrap.jpg' | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
+        <div class="card__info">
+          <div class="card__rating">{% render 'stars' %}2,418</div>
+          <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">Contour Lift Wrap</a></h3><span class="price">$39.99<s>$59.99</s></span></div>
+          <span class="card__sub">Breathable sculpting chin band</span>
+        </div>
+      </article>
+      <article class="card reveal" style="--d:.08s">
+        <a href="#product" data-switch-view="product" class="card__media"><span class="card__badge">New</span><img src="{{ 'adl-brush.jpg' | asset_url }}" alt="Lymphatic Facial Brush" width="800" height="1000" loading="lazy"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
+        <button type="button" class="card__quick" data-quick-add data-id="brush" data-title="Lymphatic Facial Brush" data-price="2999" data-image="{{ 'adl-brush.jpg' | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
+        <div class="card__info">
+          <div class="card__rating">{% render 'stars' %}912</div>
+          <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">Lymphatic Facial Brush</a></h3><span class="price">$29.99</span></div>
+          <span class="card__sub">Gentle drainage for jaw &amp; neck</span>
+        </div>
+      </article>
+      <article class="card reveal" style="--d:.16s">
+        <a href="#product" data-switch-view="product" class="card__media"><span class="card__badge card__badge--sale">−22%</span><img src="{{ 'adl-oil.jpg' | asset_url }}" alt="Golden Radiance Oil" width="800" height="1000" loading="lazy"><img src="{{ 'adl-texture.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
+        <button type="button" class="card__quick" data-quick-add data-id="oil" data-title="Golden Radiance Oil" data-price="3499" data-image="{{ 'adl-oil.jpg' | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
+        <div class="card__info">
+          <div class="card__rating">{% render 'stars' %}604</div>
+          <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">Golden Radiance Oil</a></h3><span class="price">$34.99<s>$44.99</s></span></div>
+          <span class="card__sub">Glides. Nourishes. Glows.</span>
+        </div>
+      </article>
+      <article class="card reveal" style="--d:.24s">
+        <a href="#product" data-switch-view="product" class="card__media"><img src="{{ 'adl-kabuki.jpg' | asset_url }}" alt="Dome Kabuki Brush" width="800" height="1000" loading="lazy"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
+        <button type="button" class="card__quick" data-quick-add data-id="kabuki" data-title="Dome Kabuki Brush" data-price="2499" data-image="{{ 'adl-kabuki.jpg' | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
+        <div class="card__info">
+          <div class="card__rating">{% render 'stars' %}348</div>
+          <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">Dome Kabuki Brush</a></h3><span class="price">$24.99</span></div>
+          <span class="card__sub">For a seamless sculpted finish</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ritual" id="ritual">
+  <div class="wrap ritual__grid">
+    <div class="ritual__sticky">
+      <img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="Sculpting tool along the jawline" class="is-active" width="900" height="1200" loading="lazy">
+      <img src="{{ 'adl-oil.jpg' | asset_url }}" alt="Golden Radiance Oil" width="900" height="1200" loading="lazy">
+      <img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap worn in sunlit bathroom" width="900" height="1200" loading="lazy">
+      <span class="ritual__counter">01 / 03</span>
+    </div>
+    <div>
+      <div class="ritual__intro reveal">
+        <span class="eyebrow" style="color:var(--c-gold-soft)">The AsadDevLabs Ritual</span>
+        <h2 class="h2" style="margin-top:22px">Three steps.<br><em>Ten minutes.</em></h2>
+        <p class="lede">A routine that never feels like a chore — just a quiet pause tailored around drainage, nourishment, and gentle lift.</p>
+      </div>
+      <div class="step is-active" style="--step-img:url({{ 'adl-ritual.jpg' | asset_url }})">
+        <div class="step__num">01</div>
+        <div class="step__label">Release · 3 Minutes</div>
+        <h3 class="h3">Awaken gentle lymphatic flow</h3>
+        <p>Sweep upward from chin toward the ear. Gentle drainage softens tension and lays the foundation for clearer, calmer contours.</p>
+        <a href="#product" data-switch-view="product" class="step__prod"><img src="{{ 'adl-brush.jpg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Lymphatic Facial Brush<small>$29.99</small></span></a>
+      </div>
+      <div class="step" style="--step-img:url({{ 'adl-oil.jpg' | asset_url }})">
+        <div class="step__num">02</div>
+        <div class="step__label">Nourish · 2 Minutes</div>
+        <h3 class="h3">Condition with golden botanical oil</h3>
+        <p>A few warm drops deliver silky slip and deep nourishment, leaving skin supple, cushioned, and softly luminous.</p>
+        <a href="#product" data-switch-view="product" class="step__prod"><img src="{{ 'adl-oil.jpg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Golden Radiance Oil<small>$34.99</small></span></a>
+      </div>
+      <div class="step" style="--step-img:url({{ 'adl-model-wrap.jpg' | asset_url }})">
+        <div class="step__num">03</div>
+        <div class="step__label">Sculpt · 5+ Minutes</div>
+        <h3 class="h3">Hold contours in calm alignment</h3>
+        <p>While you read, unwind, or rest, the Contour Lift Wrap supports your jawline with gentle, breathable tension.</p>
+        <a href="#product" data-switch-view="product" class="step__prod"><img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="48" height="48" loading="lazy"><span>Contour Lift Wrap<small>$39.99</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-rail>
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__num">12,000<em>+</em></div><div class="stat__label">Daily ritualists</div></div>
+      <div class="stat"><div class="stat__num">4.9<em>/5</em></div><div class="stat__label">Average rating</div></div>
+      <div class="stat"><div class="stat__num">30 <em>days</em></div><div class="stat__label">Money-back guarantee</div></div>
+    </div>
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Real Voices</span><h2 class="h2">Real routines.<br><em>Visible calm.</em></h2></div>
+      <div class="reviews__nav reveal">
+        <button type="button" class="circle-btn" data-rail-prev aria-label="{{ 'general.previous' | t }}"><svg class="i" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+        <button type="button" class="circle-btn" data-rail-next aria-label="{{ 'general.next' | t }}"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="rail reveal" style="--d:.1s">
+      <article class="review">
+        <div class="review__img"><img src="{{ 'adl-review-1.jpg' | asset_url }}" alt="Hannah, 29" width="600" height="800" loading="lazy"><span class="review__tag">Contour Lift Wrap</span></div>
+        <div class="review__body">{% render 'stars' %}<p class="review__quote">“Three weeks in, my sister asked what I had changed in my routine. I just smiled and kept reading.”</p><div class="review__who"><b>Hannah, 29</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified' | t }}</span></div></div>
+      </article>
+      <article class="review">
+        <div class="review__img"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="Claire, 43" width="600" height="800" loading="lazy"><span class="review__tag">Ritual Set</span></div>
+        <div class="review__body">{% render 'stars' %}<p class="review__quote">“Finally something that feels like quiet care instead of effort. My evening ten minutes are sacred now.”</p><div class="review__who"><b>Claire, 43</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified' | t }}</span></div></div>
+      </article>
+      <article class="review">
+        <div class="review__img"><img src="{{ 'adl-review-3.jpg' | asset_url }}" alt="Nadia, 54" width="600" height="800" loading="lazy"><span class="review__tag">Lymphatic Brush</span></div>
+        <div class="review__body">{% render 'stars' %}<p class="review__quote">“I was skeptical at first, yet pairing the brush with the wrap relaxed my jaw tension almost overnight.”</p><div class="review__who"><b>Nadia, 54</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified' | t }}</span></div></div>
+      </article>
+      <article class="review review--text">
+        <div class="review__body">{% render 'stars' %}<p class="review__quote">“The most thoughtful gift I bought myself all year.”</p><div class="review__who"><b>Maya T.</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified' | t }}</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="spotlight">
+  <div class="spotlight__media reveal-img"><img src="{{ 'adl-ebook.jpg' | asset_url }}" alt="The AsadDevLabs Ritual digital guide on a tablet" width="1200" height="1200" loading="lazy"></div>
+  <div class="spotlight__content">
+    <span class="eyebrow reveal">Digital · Instant Access</span>
+    <h2 class="h2 reveal" style="--d:.08s">The AsadDevLabs <em>Ritual.</em></h2>
+    <p class="lede reveal" style="--d:.14s">A 30-day blueprint guiding you step by step toward calmer skin and cleaner jawline definition — built for busy mornings and slow evenings.</p>
+    <ul class="checks reveal" style="--d:.2s">
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>30-day calendar with simple daily prompts</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The LiftFlow™ technique for optimal wrap fit</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Delivered instantly for phone, tablet, or desktop</li>
+    </ul>
+    <div class="spotlight__buy reveal" style="--d:.26s">
+      <span class="spotlight__price">$19.99<s>$29.99</s></span>
+      <button type="button" class="btn" data-quick-add data-id="ebook" data-title="The AsadDevLabs Ritual — Digital Guide" data-price="1999" data-image="{{ 'adl-ebook.jpg' | asset_url }}">Get the guide <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section guarantee">
+  <div class="wrap">
+    <div class="guarantee__seal reveal">
+      <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ring-showcase" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text textLength="800" lengthAdjust="spacing"><textPath href="#ring-showcase">Love your results or your money back · 30-day guarantee ·</textPath></text></svg>
+      <div class="guarantee__core"><b>30</b><span>Days</span></div>
+    </div>
+    <h2 class="h2 reveal">Your results — <em>or your money back.</em></h2>
+    <p class="lede reveal">Experience the AsadDevLabs ritual at your own pace for 30 days. If you are not delighted, send us a note for a full refund — no questions asked.</p>
+    <a href="#product" data-switch-view="product" class="btn btn--ghost reveal">Try risk-free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="section news">
+  <div class="wrap news__grid">
+    <div class="reveal"><span class="eyebrow">The AsadDevLabs Circle</span><h2 class="h2" style="margin-top:22px">10% off your <br><em>first order.</em></h2></div>
+    <div class="reveal" style="--d:.1s">
+      <p class="lede" style="margin:0 0 28px">Ritual notes, seasonal guides, and early access — sent once a month, never noisy.</p>
+      <form class="news__form" data-demo-form data-success="Welcome to the AsadDevLabs Circle.">
+        <label class="visually-hidden" for="nl-email-showcase">{{ 'newsletter.label' | t }}</label>
+        <input id="nl-email-showcase" type="email" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">
+        <button type="submit">{{ 'newsletter.submit' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="news__fine">By subscribing, you agree to our privacy policy. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>

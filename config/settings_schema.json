@@ -1,0 +1,33 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AsadDevLabs Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "AsadDevLabs",
+    "theme_documentation_url": "https://www.asaddevlabs.site/",
+    "theme_support_url": "https://www.asaddevlabs.site/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "image_picker", "id": "logo_light", "label": "Logo (light, for footer)" },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 80, "max": 260, "step": 10, "unit": "px", "default": 180 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "contact_email", "label": "Contact email", "default": "asadlawliet@gmail.com" }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold", "default": 49 }
+    ]
+  },
+  {
+    "name": "SEO & Storefront",
+    "settings": [
+      { "type": "text", "id": "google_site_verification", "label": "Google Search Console verification code (optional)" },
+      { "type": "checkbox", "id": "enable_demo_switcher", "label": "Show preview switcher when store has 0 products", "default": true }
+    ]
+  }
+]

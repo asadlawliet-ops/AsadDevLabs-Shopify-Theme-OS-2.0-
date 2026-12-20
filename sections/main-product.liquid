@@ -1,0 +1,186 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign color_names = 'color,colour,farbe,shade'
+  assign card_names = 'bundle,set,package,pack,paket,menge'
+-%}
+<div class="wrap">
+  <nav class="crumbs" aria-label="{{ 'product.breadcrumbs' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'product.home' | t }}</a><span>/</span>
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>{%- endif -%}
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+  <div class="pdp">
+    <div class="gallery-wrap">
+      <div class="gallery">
+        {%- for media in product.media -%}
+          <div class="gallery__item">
+            {%- if forloop.first and section.settings.badge != blank -%}<span class="gallery__badge">{{ section.settings.badge }}</span>{%- endif -%}
+            {%- if forloop.first -%}
+              {{ media | image_url: width: 1800 | image_tag: fetchpriority: 'high', loading: 'eager', sizes: '(min-width: 990px) 56vw, 100vw', widths: '600, 900, 1200, 1500, 1800', alt: media.alt | default: product.title }}
+            {%- else -%}
+              {{ media | image_url: width: 1100 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 28vw, 100vw', widths: '500, 800, 1100', alt: media.alt | default: product.title }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="gallery__item"><span class="gallery__badge">{{ section.settings.badge }}</span><img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="1200" height="1200" fetchpriority="high"></div>
+        {%- endfor -%}
+        {%- if product.media.size <= 1 -%}
+          <div class="gallery__item"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="{{ 'adl-wrap-detail.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></div>
+          <div class="gallery__item"><img src="{{ 'adl-review-2.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></div>
+        {%- endif -%}
+      </div>
+      <span class="gallery__count">1 / {{ product.media.size | at_least: 5 }}</span>
+    </div>
+
+    <div class="pinfo">
+      {%- if section.settings.rating != blank -%}
+        <a href="#reviews" class="pinfo__rating">{% render 'stars' %}<span><b>{{ section.settings.rating }}</b> · <u>{{ 'product.reviews_count' | t: count: section.settings.rating_count }}</u></span></a>
+      {%- endif -%}
+      <h1 class="pinfo__title">{{ product.title }}</h1>
+      {%- if section.settings.subtitle != blank -%}<p class="pinfo__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      <div class="pinfo__price">
+        <span class="now" data-price-now>{{ current.price | money }}</span>
+        <s data-price-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+        <span class="save" data-price-save hidden></span>
+        <span class="pinfo__tax">{{ 'product.tax_included' | t }}</span>
+      </div>
+      {%- if section.settings.short != blank -%}<div class="pinfo__desc">{{ section.settings.short }}</div>{%- endif -%}
+      {%- assign benefits = section.settings.benefits | newline_to_br | split: '<br />' -%}
+      {%- if section.settings.benefits != blank -%}
+        <ul class="benefits">
+          {%- for b in benefits -%}<li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ b | strip }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign oname = option.name | downcase -%}
+          {%- assign style = 'pill' -%}
+          {%- if color_names contains oname -%}{%- assign style = 'swatch' -%}{%- endif -%}
+          {%- if card_names contains oname or product.options.size == 1 -%}{%- assign style = 'card' -%}{%- endif -%}
+          <fieldset class="opt">
+            <legend>{{ option.name }} <span data-opt-value>{{ option.selected_value }}</span></legend>
+            <div class="{% if style == 'swatch' %}swatches{% elsif style == 'card' %}opt-cards{% else %}pills{% endif %}">
+              {%- for value in option.values -%}
+                {%- assign vid = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                <input type="radio" id="{{ vid }}" name="{{ section.id }}-opt-{{ option.position }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}{% unless value.available %} data-unavailable{% endunless %}>
+                {%- if style == 'swatch' -%}
+                  <label for="{{ vid }}" class="swatch" style="--sw:{{ value.swatch.color | default: '#d8bea5' }}" title="{{ value | escape }}"><span class="visually-hidden">{{ value }}</span></label>
+                {%- elsif style == 'card' -%}
+                  <label for="{{ vid }}" class="opt-card">
+                    <span class="opt-card__name">{{ value }}</span>
+                    {%- if product.options.size == 1 and value.variant -%}
+                      <span class="opt-card__price">{{ value.variant.price | money }}{% if value.variant.compare_at_price > value.variant.price %}<s>{{ value.variant.compare_at_price | money }}</s>{% endif %}</span>
+                    {%- endif -%}
+                  </label>
+                {%- else -%}
+                  <label for="{{ vid }}" class="pill">{{ value }}</label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- else -%}
+        <fieldset class="opt">
+          <legend>Shade <span data-opt-value>Sand</span></legend>
+          <div class="swatches">
+            <input type="radio" name="shade" id="c-sand" value="Sand" checked><label for="c-sand" class="swatch" style="--sw:#d8bea5" title="Sand"><span class="visually-hidden">Sand</span></label>
+            <input type="radio" name="shade" id="c-espresso" value="Espresso"><label for="c-espresso" class="swatch" style="--sw:#6a4a3b" title="Espresso"><span class="visually-hidden">Espresso</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Choose bundle <span data-opt-value>1× Wrap</span></legend>
+          <div class="opt-cards">
+            <input type="radio" name="bundle" id="p1" value="1× Wrap" data-price="{{ current.price | default: 3999 }}" data-compare="{{ current.compare_at_price | default: 5999 }}" checked>
+            <label for="p1" class="opt-card"><span class="opt-card__name">1× {{ product.title }}<small>The effortless start</small></span><span class="opt-card__price">{{ current.price | default: 3999 | money }}</span></label>
+            <input type="radio" name="bundle" id="p2" value="2× Duo Pack" data-price="6798" data-compare="11998">
+            <label for="p2" class="opt-card"><span class="opt-card__flag">Popular</span><span class="opt-card__name">2× {{ product.title }}<small>One to wear, one to wash</small></span><span class="opt-card__price">$67.98<s>$119.98</s></span></label>
+            <input type="radio" name="bundle" id="p3" value="Ritual Set" data-price="7999" data-compare="10997">
+            <label for="p3" class="opt-card"><span class="opt-card__flag">Best Value</span><span class="opt-card__name">The Ritual Set<small>Wrap + Lymphatic Brush + Guide</small></span><span class="opt-card__price">$79.99<s>$109.97</s></span></label>
+          </div>
+        </fieldset>
+      {%- endunless -%}
+
+      {%- capture form_image -%}{{ product.featured_media | image_url: width: 200 }}{%- endcapture -%}
+      {% form 'product', product, data-product-form: '', data-price: current.price, data-compare: current.compare_at_price, data-title: product.title, data-image: form_image %}
+        <input type="hidden" name="id" value="{{ current.id }}">
+        <div class="buy">
+          <div class="qty">
+            <button type="button" data-qty-step="-1" aria-label="{{ 'product.decrease' | t }}"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input type="number" name="quantity" value="1" min="1" data-qty aria-label="{{ 'product.quantity' | t }}">
+            <button type="button" data-qty-step="1" aria-label="{{ 'product.increase' | t }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <button type="submit" class="btn btn-atc" data-atc{% unless current.available %} disabled{% endunless %}>
+            <span data-atc-label data-label="{{ 'general.add_to_cart' | t }}" data-soldout="{{ 'general.sold_out' | t }}">{% if current.available %}{{ 'general.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</span>
+            <span class="sep"></span>
+            <span data-atc-total>{{ current.price | money }}</span>
+          </button>
+        </div>
+        <div class="express">{{ form | payment_button }}</div>
+      {% endform %}
+
+      {%- if section.settings.show_eta -%}
+        <div class="eta" data-eta data-cutoff="{{ section.settings.cutoff }}" data-days="{{ section.settings.days }}">
+          <span class="live-dot"></span>
+          <span>{{ 'product.eta_html' | t }}</span>
+        </div>
+      {%- endif -%}
+      <div class="trust">
+        <div><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>{{ section.settings.trust_1 }}</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>{{ section.settings.trust_2 }}</div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>{{ section.settings.trust_3 }}</div>
+      </div>
+
+      <div class="acc">
+        {%- if product.description != blank -%}
+          <details open><summary>{{ 'product.description' | t }}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">{{ product.description }}</div></details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}><summary>{{ block.settings.title }}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">{{ block.settings.content }}</div></details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" data-variants>{{ product.variants | json }}</script>
+
+<div class="sticky-atc" aria-hidden="true">
+  <div class="sticky-atc__in">
+    {{ product.featured_media | image_url: width: 120, height: 120, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+    <div><div class="sticky-atc__t">{{ product.title }}</div><div class="sticky-atc__p"><span data-price-now>{{ current.price | money }}</span></div></div>
+    <button type="button" class="btn" data-sticky-buy tabindex="-1">{{ 'general.add_to_cart' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Gallery badge", "default": "Bestseller" },
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
+    { "type": "text", "id": "rating_count", "label": "Rating count", "default": "2,418" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Breathable sculpting wrap for chin & jawline" },
+    { "type": "richtext", "id": "short", "label": "Short description", "default": "<p>Soft, even compression for a visibly more defined jawline — without needles or clinic visits.</p>" },
+    { "type": "textarea", "id": "benefits", "label": "Benefits (one per line)", "default": "Supports chin & jawline contour\nBreathable, skin-gentle weave\nCustomizable hook-and-loop fit\nIncludes 30-day ritual guide" },
+    { "type": "checkbox", "id": "show_eta", "label": "Show delivery estimate", "default": true },
+    { "type": "range", "id": "cutoff", "label": "Order cutoff hour", "min": 8, "max": 22, "step": 1, "default": 14 },
+    { "type": "range", "id": "days", "label": "Delivery business days", "min": 1, "max": 7, "step": 1, "default": 2 },
+    { "type": "inline_richtext", "id": "trust_1", "label": "Trust 1", "default": "Free shipping<br>over $49" },
+    { "type": "inline_richtext", "id": "trust_2", "label": "Trust 2", "default": "30-day<br>money-back" },
+    { "type": "inline_richtext", "id": "trust_3", "label": "Trust 3", "default": "Secure<br>checkout" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "How to wear" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Place the wrap smoothly beneath the chin, align over the ears, and wear 20–30 minutes daily.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

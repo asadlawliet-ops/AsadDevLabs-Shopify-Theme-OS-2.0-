@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "ticker": { "type": "ticker", "settings": {} },
+    "manifesto": { "type": "manifesto", "settings": {} },
+    "collection": { "type": "featured-collection", "settings": { "limit": 4, "flush_top": true } },
+    "ritual": {
+      "type": "ritual-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "fallback": "adl-ritual.jpg", "label": "Release · 3 Minutes", "title": "Awaken gentle lymphatic flow", "text": "Sweep upward from chin toward the ear. Gentle drainage softens tension and lays the foundation for clearer, calmer contours." } },
+        "s2": { "type": "step", "settings": { "fallback": "adl-oil.jpg", "label": "Nourish · 2 Minutes", "title": "Condition with golden botanical oil", "text": "A few warm drops deliver silky slip and deep nourishment, leaving skin supple, cushioned, and softly luminous." } },
+        "s3": { "type": "step", "settings": { "fallback": "adl-model-wrap.jpg", "label": "Sculpt · 5+ Minutes", "title": "Hold contours in calm alignment", "text": "While you read, unwind, or rest, the Contour Lift Wrap supports your jawline with gentle, breathable tension." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "fallback": "adl-review-1.jpg", "tag": "Contour Lift Wrap", "quote": "Three weeks in, my sister asked what I had changed in my routine. I just smiled and kept reading.", "name": "Hannah, 29" } },
+        "r2": { "type": "review", "settings": { "fallback": "adl-review-2.jpg", "tag": "Ritual Set", "quote": "Finally something that feels like quiet care instead of effort. My evening ten minutes are sacred now.", "name": "Claire, 43" } },
+        "r3": { "type": "review", "settings": { "fallback": "adl-review-3.jpg", "tag": "Lymphatic Brush", "quote": "I was skeptical at first, yet pairing the brush with the wrap relaxed my jaw tension almost overnight.", "name": "Nadia, 54" } },
+        "r4": { "type": "review", "settings": { "fallback": "", "tag": "", "quote": "The most thoughtful gift I bought myself all year.", "name": "Maya T." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"],
+      "settings": {}
+    },
+    "spotlight": { "type": "spotlight-product", "settings": {} },
+    "guarantee": { "type": "guarantee", "settings": {} },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["hero", "ticker", "manifesto", "collection", "ritual", "testimonials", "spotlight", "guarantee", "newsletter"]
+}

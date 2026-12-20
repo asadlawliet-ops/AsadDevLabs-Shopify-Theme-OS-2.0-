@@ -1,0 +1,68 @@
+{%- assign sp = section.settings.product -%}
+<section class="spotlight">
+  <div class="spotlight__media reveal-img">
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', widths: '750, 1100, 1600' }}
+    {%- else -%}
+      <img src="{{ 'adl-ebook.jpg' | asset_url }}" alt="" width="1200" height="1200" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="spotlight__content">
+    <span class="eyebrow reveal">{{ section.settings.eyebrow }}</span>
+    <h2 class="h2 reveal" style="--d:.08s">{{ section.settings.heading }}</h2>
+    <p class="lede reveal" style="--d:.14s">{{ section.settings.text }}</p>
+    {%- assign checks = section.settings.checks | newline_to_br | split: '<br />' -%}
+    <ul class="checks reveal" style="--d:.2s">
+      {%- for c in checks -%}
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ c | strip }}</li>
+      {%- endfor -%}
+    </ul>
+    {%- if sp and sp.title != blank -%}
+      <div class="spotlight__buy reveal" style="--d:.26s">
+        <span class="spotlight__price">{{ sp.price | money }}{% if sp.compare_at_price > sp.price %}<s>{{ sp.compare_at_price | money }}</s>{% endif %}</span>
+        <button
+          type="button"
+          class="btn"
+          data-quick-add
+          data-id="{{ sp.selected_or_first_available_variant.id }}"
+          data-title="{{ sp.title | escape }}"
+          data-price="{{ sp.price }}"
+          data-image="{{ sp.featured_media | image_url: width: 200 }}"
+        >
+          {{ section.settings.button }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    {%- else -%}
+      <div class="spotlight__buy reveal" style="--d:.26s">
+        <span class="spotlight__price">$19.99<s>$29.99</s></span>
+        <button
+          type="button"
+          class="btn"
+          data-quick-add
+          data-id="ebook"
+          data-title="The AsadDevLabs Ritual — Digital Guide"
+          data-price="1999"
+          data-image="{{ 'adl-ebook.jpg' | asset_url }}"
+        >
+          {{ section.settings.button }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product spotlight",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Digital · Instant Access" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The AsadDevLabs <em>Ritual.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A 30-day blueprint guiding you step by step toward calmer skin and cleaner jawline definition — built for busy mornings and slow evenings." },
+    { "type": "textarea", "id": "checks", "label": "Checklist (one per line)", "default": "30-day calendar with simple daily prompts\nThe LiftFlow™ technique for optimal wrap fit\nDelivered instantly for phone, tablet, or desktop" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Get the guide" }
+  ],
+  "presets": [{ "name": "Product spotlight" }]
+}
+{% endschema %}

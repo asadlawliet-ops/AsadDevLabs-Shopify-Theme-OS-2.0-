@@ -1,0 +1,70 @@
+<section class="section" data-rail>
+  <div class="wrap">
+    {%- if section.settings.show_stats -%}
+      <div class="stats reveal">
+        <div class="stat"><div class="stat__num">{{ section.settings.stat_1 }}</div><div class="stat__label">{{ section.settings.stat_1_label }}</div></div>
+        <div class="stat"><div class="stat__num">{{ section.settings.stat_2 }}</div><div class="stat__label">{{ section.settings.stat_2_label }}</div></div>
+        <div class="stat"><div class="stat__num">{{ section.settings.stat_3 }}</div><div class="stat__label">{{ section.settings.stat_3_label }}</div></div>
+      </div>
+    {%- endif -%}
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">{{ section.settings.eyebrow }}</span><h2 class="h2">{{ section.settings.heading }}</h2></div>
+      <div class="reviews__nav reveal">
+        <button type="button" class="circle-btn" data-rail-prev aria-label="{{ 'general.previous' | t }}"><svg class="i" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+        <button type="button" class="circle-btn" data-rail-next aria-label="{{ 'general.next' | t }}"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="rail reveal" style="--d:.1s">
+      {%- for block in section.blocks -%}
+        <article class="review{% if block.settings.image == blank and block.settings.fallback == blank %} review--text{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image or block.settings.fallback != blank -%}
+            <div class="review__img">
+              {%- if block.settings.image -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.name, sizes: '(min-width: 990px) 30vw, 80vw', widths: '450, 700, 900' }}
+              {%- else -%}
+                <img src="{{ block.settings.fallback | asset_url }}" alt="{{ block.settings.name | escape }}" width="600" height="800" loading="lazy">
+              {%- endif -%}
+              {%- if block.settings.tag != blank -%}<span class="review__tag">{{ block.settings.tag }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="review__body">
+            {% render 'stars' %}
+            <p class="review__quote">“{{ block.settings.quote }}”</p>
+            <div class="review__who"><b>{{ block.settings.name }}</b><span class="verified"><svg class="i" aria-hidden="true"><use href="#i-verified"/></svg>{{ 'product.verified' | t }}</span></div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "checkbox", "id": "show_stats", "label": "Show stats", "default": true },
+    { "type": "inline_richtext", "id": "stat_1", "label": "Stat 1", "default": "12,000<em>+</em>" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 label", "default": "Daily ritualists" },
+    { "type": "inline_richtext", "id": "stat_2", "label": "Stat 2", "default": "4.9<em>/5</em>" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 label", "default": "Average rating" },
+    { "type": "inline_richtext", "id": "stat_3", "label": "Stat 3", "default": "30 <em>days</em>" },
+    { "type": "text", "id": "stat_3_label", "label": "Stat 3 label", "default": "Money-back guarantee" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real Voices" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Real routines.<br><em>Visible calm.</em>" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "fallback", "label": "Fallback asset filename" },
+        { "type": "text", "id": "tag", "label": "Product tag", "default": "Contour Lift Wrap" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "After three weeks my sister asked what had changed in my skin. I just smiled and kept reading." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Hannah, 29" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

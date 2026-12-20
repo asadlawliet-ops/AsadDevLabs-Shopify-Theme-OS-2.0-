@@ -1,0 +1,56 @@
+<section class="section why">
+  <div class="wrap">
+    <div class="sec-head sec-head--center"><div class="reveal"><span class="eyebrow eyebrow--plain">{{ section.settings.eyebrow }}</span><h2 class="h2">{{ section.settings.heading }}</h2></div></div>
+    <div class="why__grid">
+      {%- assign half = section.blocks.size | divided_by: 2.0 | ceil -%}
+      <div class="why__col">
+        {%- for block in section.blocks limit: half -%}
+          <div class="why__item reveal" style="--d:{{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}><svg class="i" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        {%- endfor -%}
+      </div>
+      <div class="why__img reveal-img">
+        {%- if section.settings.image -%}
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 1100px) 34vw, 90vw', widths: '500, 750, 1000' }}
+        {%- else -%}
+          <img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="800" height="1080" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="why__col why__col--r">
+        {%- for block in section.blocks offset: half -%}
+          <div class="why__item reveal" style="--d:{{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}><svg class="i" aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product features",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why It Works" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Considered down to the <em>finest detail.</em>" },
+    { "type": "image_picker", "id": "image", "label": "Center image" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "feather", "options": [
+          { "value": "feather", "label": "Feather" },
+          { "value": "drop", "label": "Drop" },
+          { "value": "clock", "label": "Clock" },
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "shield", "label": "Shield" },
+          { "value": "spark", "label": "Spark" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Featherlight" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "So comfortable you forget you are wearing it — made for quiet evenings or restful sleep." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product features", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]
+}
+{% endschema %}

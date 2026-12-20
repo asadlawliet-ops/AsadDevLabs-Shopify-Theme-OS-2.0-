@@ -1,0 +1,33 @@
+<section class="section manifesto" id="philosophy">
+  <div class="wrap">
+    <span class="eyebrow eyebrow--plain reveal">{{ section.settings.eyebrow }}</span>
+    <p class="manifesto__text reveal" style="--d:.1s">
+      {{ section.settings.part_1 }}
+      <span class="pill-img">
+        {%- if section.settings.image_1 -%}{{ section.settings.image_1 | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}<img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy">{%- endif -%}
+      </span>
+      {{ section.settings.part_2 }}
+      <span class="pill-img">
+        {%- if section.settings.image_2 -%}{{ section.settings.image_2 | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}{%- else -%}<img src="{{ 'adl-texture.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy">{%- endif -%}
+      </span>
+      {{ section.settings.part_3 }}
+    </p>
+    <span class="manifesto__sign reveal" style="--d:.2s">{{ section.settings.sign }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Philosophy" },
+    { "type": "inline_richtext", "id": "part_1", "label": "Text part 1", "default": "We believe <em>radiance</em> should never feel forced" },
+    { "type": "image_picker", "id": "image_1", "label": "Inline image 1" },
+    { "type": "inline_richtext", "id": "part_2", "label": "Text part 2", "default": "— it is gently shaped through rituals" },
+    { "type": "image_picker", "id": "image_2", "label": "Inline image 2" },
+    { "type": "inline_richtext", "id": "part_3", "label": "Text part 3", "default": "that bring you back to feeling <em>unmistakably you.</em>" },
+    { "type": "text", "id": "sign", "label": "Signature", "default": "— Crafted by AsadDevLabs" }
+  ],
+  "presets": [{ "name": "Manifesto" }]
+}
+{% endschema %}

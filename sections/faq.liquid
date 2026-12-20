@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="wrap faq__grid">
+    <div class="reveal">
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="h2 faq__title">{{ section.settings.heading }}</h2>
+      <p class="lede">{{ section.settings.text }}</p>
+      {%- if settings.contact_email != blank -%}
+        <a href="mailto:{{ settings.contact_email }}" class="link-arrow faq__link">{{ 'general.contact' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      {%- endif -%}
+    </div>
+    <div class="acc acc--lg acc--flush reveal" style="--d:.1s">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">{{ block.settings.answer }}</div></details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FAQ" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Frequently asked <em>questions.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Still curious? Write to us anytime — we are always happy to help." }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long should I wear the wrap?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>We recommend 20–30 minutes daily. Many customers also wear it comfortably overnight.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- liquid
+  assign brand_name = shop.name
+  if brand_name == blank or brand_name == 'My Store'
+    assign brand_name = 'AsadDevLabs'
+  endif
+  assign is_empty_store = true
+  if collections['all'].products_count > 0
+    assign is_empty_store = false
+  endif
+-%}
+<div class="site-top{% if template.name != 'index' and template.name != '404' %} is-solid{% endif %}">
+  {%- if section.settings.announcements != blank -%}
+    {%- assign items = section.settings.announcements | newline_to_br | split: '<br />' -%}
+    <div class="announce" role="region" aria-label="{{ 'general.announcements' | t }}">
+      <div class="announce__track">
+        {%- for n in (1..2) -%}
+          <div class="announce__item"{% if n == 2 %} aria-hidden="true"{% endif %}>
+            {%- for item in items -%}
+              <span>{{ item | strip }}</span><i class="announce__dot"></i>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  <header class="hdr">
+    <div>
+      <nav class="hdr__nav" aria-label="{{ 'general.menu' | t }}">
+        {%- if is_empty_store == false and section.settings.menu.links.size > 0 -%}
+          {%- for link in section.settings.menu.links -%}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.root_url }}" data-switch-view="home">Home</a>
+          <a href="#product" data-switch-view="product">Bestseller</a>
+          <a href="#ritual" data-switch-view="home">The Ritual</a>
+          <a href="#philosophy" data-switch-view="home">About</a>
+        {%- endif -%}
+      </nav>
+      <button type="button" class="hdr__menu hdr__icon" data-open=".mnav" aria-label="{{ 'general.menu' | t }}"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+    <a href="{{ routes.root_url }}"{% if is_empty_store %} data-switch-view="home"{% endif %} class="hdr__logo" aria-label="{{ brand_name }}">{% render 'logo' %}</a>
+    <div class="hdr__icons">
+      <a href="{{ routes.search_url }}" class="hdr__icon hide-m" aria-label="{{ 'general.search' | t }}"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="hdr__icon hide-m" aria-label="{{ 'general.account' | t }}"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="hdr__icon" data-open=".cart-drawer" aria-label="{{ 'cart.title' | t }}">
+        <svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="hdr__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+<aside class="mnav" aria-label="{{ 'general.menu' | t }}">
+  <button type="button" class="hdr__icon" data-close aria-label="{{ 'general.close' | t }}"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <nav class="mnav__links">
+    {%- if is_empty_store == false and section.settings.menu.links.size > 0 -%}
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.root_url }}" data-switch-view="home" data-close>Home</a>
+      <a href="#product" data-switch-view="product" data-close>Bestseller</a>
+      <a href="#ritual" data-switch-view="home" data-close>The Ritual</a>
+      <a href="#philosophy" data-switch-view="home" data-close>About</a>
+    {%- endif -%}
+  </nav>
+  <div class="mnav__foot">{{ settings.contact_email | default: 'asadlawliet@gmail.com' }}</div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "textarea", "id": "announcements", "label": "Announcements (one per line)", "default": "Seasonal Edit — 10% off your first ritual with code RITUAL10\nFree shipping over $49\n30-day results guarantee\nTrusted by 12,000+ daily ritualists" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}
