@@ -27,7 +27,7 @@
   $$('.reveal, .reveal-img').forEach((el) => io.observe(el));
 
   const scrim = $('.drawer-scrim');
-  const panels = $$('.mnav, .cart-drawer');
+  const panels = $$('.mnav, .cart-drawer, .search-modal');
   const closeAll = () => {
     panels.forEach((p) => p.classList.remove('is-open'));
     scrim && scrim.classList.remove('is-open');
@@ -38,6 +38,10 @@
     el.classList.add('is-open');
     scrim && scrim.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (el.classList.contains('search-modal')) {
+      const inp = $('[data-search-input]', el);
+      if (inp) setTimeout(() => inp.focus(), 80);
+    }
   };
   $$('[data-open]').forEach((b) => b.addEventListener('click', (e) => {
     const t = $(b.dataset.open);
@@ -45,7 +49,13 @@
   }));
   $$('[data-close]').forEach((b) => b.addEventListener('click', closeAll));
   scrim && scrim.addEventListener('click', closeAll);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || ''))) {
+      const sm = $('.search-modal');
+      if (sm) { e.preventDefault(); open(sm); }
+    }
+  });
 
   $$('.ritual').forEach((ritual) => {
     const steps = $$('.step', ritual);
@@ -369,21 +379,23 @@
 
   const homePanel = $('[data-view-panel="home"]');
   const prodPanel = $('[data-view-panel="product"]');
+  const aboutPanel = $('[data-view-panel="about"]');
   const switchBtns = $$('.view-switcher__btn[data-switch-view]');
   const setView = (view, hashTarget = '') => {
     if (!homePanel || !prodPanel) return;
-    const isProd = view === 'product';
-    homePanel.hidden = isProd;
-    prodPanel.hidden = !isProd;
-    if (top) top.classList.toggle('is-solid', isProd);
+    const targetView = view === 'about' && aboutPanel ? 'about' : (view === 'product' ? 'product' : 'home');
+    homePanel.hidden = targetView !== 'home';
+    prodPanel.hidden = targetView !== 'product';
+    if (aboutPanel) aboutPanel.hidden = targetView !== 'about';
+    if (top) top.classList.toggle('is-solid', targetView !== 'home');
     switchBtns.forEach((btn) => {
-      const active = btn.dataset.switchView === view;
+      const active = btn.dataset.switchView === targetView;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-checked', String(active));
     });
-    const activePanel = isProd ? prodPanel : homePanel;
+    const activePanel = targetView === 'about' ? aboutPanel : (targetView === 'product' ? prodPanel : homePanel);
     $$('.reveal, .reveal-img', activePanel).forEach((el) => { el.classList.add('is-in'); io.observe(el); });
-    if (hashTarget && !isProd) {
+    if (hashTarget && targetView === 'home') {
       const targetEl = $(hashTarget, homePanel);
       if (targetEl) { targetEl.scrollIntoView({ behavior: 'smooth' }); return; }
     }
@@ -394,8 +406,157 @@
       if (!homePanel || !prodPanel) return;
       e.preventDefault();
       const href = el.getAttribute('href') || '';
-      const hash = href.startsWith('#') && href !== '#product' && href !== '#home' ? href : '';
+      const hash = href.startsWith('#') && href !== '#product' && href !== '#home' && href !== '#about' ? href : '';
       setView(el.dataset.switchView, hash);
+    });
+  });
+
+  /* Material 3 Live Predictive Search Modal (Shopify Predictive Search API + Static Demo Catalog) */
+  const searchModal = $('.search-modal');
+  if (searchModal) {
+    const input = $('[data-search-input]', searchModal);
+    const clearBtn = $('[data-search-clear]', searchModal);
+    const resultsWrap = $('[data-search-results]', searchModal);
+    const statusEl = $('[data-search-status]', searchModal);
+    const catalogEl = $('[data-search-catalog]', searchModal);
+    let catalog = [];
+    try { catalog = catalogEl ? JSON.parse(catalogEl.textContent) : []; } catch { catalog = []; }
+
+    const renderSearchItems = (items, query) => {
+      if (!resultsWrap) return;
+      resultsWrap.textContent = '';
+      if (statusEl) {
+        statusEl.textContent = query
+          ? `${items.length} result${items.length === 1 ? '' : 's'} for "${query}"`
+          : `Recommended Rituals (${items.length})`;
+      }
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'search-empty';
+        empty.textContent = `No rituals matched "${query}". Try searching for wrap, brush, oil, or guide.`;
+        resultsWrap.append(empty);
+        return;
+      }
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'search-item';
+
+        const mediaLink = document.createElement('a');
+        mediaLink.className = 'search-item__media';
+        mediaLink.href = item.url || '#product';
+        if (item.view) mediaLink.dataset.switchView = item.view;
+        const img = document.createElement('img');
+        img.src = item.image || '';
+        img.alt = item.title || '';
+        img.width = 58;
+        img.height = 58;
+        img.loading = 'lazy';
+        mediaLink.append(img);
+
+        const info = document.createElement('div');
+        info.className = 'search-item__info';
+        const titleLink = document.createElement('a');
+        titleLink.className = 'search-item__title';
+        titleLink.href = item.url || '#product';
+        titleLink.textContent = item.title;
+        if (item.view) {
+          titleLink.addEventListener('click', (e) => {
+            if (homePanel && prodPanel) { e.preventDefault(); closeAll(); setView(item.view); }
+          });
+        }
+        const sub = document.createElement('div');
+        sub.className = 'search-item__sub';
+        sub.textContent = item.subtitle || '';
+        info.append(titleLink, sub);
+
+        const actions = document.createElement('div');
+        actions.className = 'search-item__actions';
+        const priceEl = document.createElement('span');
+        priceEl.className = 'search-item__price';
+        priceEl.textContent = money(item.price);
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'search-item__add';
+        addBtn.textContent = '+ Add';
+        addBtn.addEventListener('click', () => {
+          closeAll();
+          addToCart({
+            id: item.id,
+            quantity: 1,
+            title: item.title,
+            variant: item.variant || '',
+            price: Number(item.price),
+            image: item.image
+          });
+        });
+
+        actions.append(priceEl, addBtn);
+        row.append(mediaLink, info, actions);
+        resultsWrap.append(row);
+      });
+    };
+
+    let searchTimer = null;
+    const runSearch = async (raw) => {
+      const q = (raw || '').trim();
+      if (clearBtn) clearBtn.hidden = !q;
+      if (!q) { renderSearchItems(catalog, ''); return; }
+
+      if (isShopify) {
+        try {
+          const root = (window.Shopify.routes && window.Shopify.routes.root) || '/';
+          const r = await fetch(`${root}search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=6`);
+          if (r.ok) {
+            const data = await r.json();
+            const prods = (data.resources && data.resources.results && data.resources.results.products) || [];
+            if (prods.length) {
+              renderSearchItems(prods.map((p) => ({
+                id: p.id,
+                title: p.title,
+                subtitle: p.type || 'AsadDevLabs Ritual',
+                price: Math.round(Number(p.price) * 100),
+                image: p.image || '',
+                url: p.url
+              })), q);
+              return;
+            }
+          }
+        } catch {}
+      }
+
+      const low = q.toLowerCase();
+      const hits = catalog.filter((item) =>
+        `${item.title} ${item.subtitle || ''} ${item.tags || ''}`.toLowerCase().includes(low)
+      );
+      renderSearchItems(hits, q);
+    };
+
+    if (input) {
+      input.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => runSearch(input.value), 120);
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (input) { input.value = ''; input.focus(); }
+        runSearch('');
+      });
+    }
+    $$('[data-search-chip]', searchModal).forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (input) { input.value = chip.dataset.searchChip || ''; input.focus(); }
+        runSearch(chip.dataset.searchChip || '');
+      });
+    });
+    runSearch('');
+  }
+
+  $$('[data-demo-account]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      toast('Customer accounts are active on live Shopify stores.');
     });
   });
 

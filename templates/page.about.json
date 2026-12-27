@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "tag": "NON-INVASIVE",
+            "title": "Needle-Free Lift",
+            "text": "Balanced compression and upward lymphatic sweeps support cleaner jawline posture without appointments, downtime, or harsh devices."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "tag": "MATERIALITY",
+            "title": "Breathable Knit & Wood",
+            "text": "We pair silky moisture-wicking micro-weave textiles with hand-finished botanical brushes tested for sensitive skin and overnight wear."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "tag": "CONSISTENCY",
+            "title": "Ten-Minute Rhythm",
+            "text": "Results come from rituals you actually enjoy repeating. Every piece fits effortlessly beside your evening book or morning skincare shelf."
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {}
+    },
+    "guarantee": { "type": "guarantee", "settings": {} },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["main", "guarantee", "newsletter"]
+}

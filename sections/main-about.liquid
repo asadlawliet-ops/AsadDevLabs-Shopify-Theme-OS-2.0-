@@ -1,0 +1,128 @@
+<section class="about-hero">
+  <svg class="bauhaus-mark" style="right:-60px;top:60px;width:360px;height:360px;" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+    <path d="M360 0H60A300 300 0 0 0 360 300Z" fill="#7e4d2d"/>
+    <circle cx="150" cy="180" r="64" fill="#cf632a"/>
+    <rect x="0" y="176" width="360" height="8" fill="#0e0e0e"/>
+  </svg>
+  <div class="wrap about-hero__grid">
+    <div>
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <h1 class="about-hero__title">{{ section.settings.heading }}</h1>
+      <p class="lede">{{ section.settings.intro }}</p>
+      <div class="hero__ctas">
+        <a href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}" class="btn">{{ section.settings.primary_label }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="{{ routes.root_url }}#ritual" class="btn btn--ghost">{{ section.settings.secondary_label }}</a>
+      </div>
+      <div class="about-hero__meta">
+        <div><b>{{ section.settings.stat_1_value }}</b><span>{{ section.settings.stat_1_label }}</span></div>
+        <div><b>{{ section.settings.stat_2_value }}</b><span>{{ section.settings.stat_2_label }}</span></div>
+        <div><b>{{ section.settings.stat_3_value }}</b><span>{{ section.settings.stat_3_label }}</span></div>
+      </div>
+    </div>
+    <div class="about-hero__media">
+      {%- if section.settings.hero_image -%}
+        {{ section.settings.hero_image | image_url: width: 1400 | image_tag: fetchpriority: 'high', loading: 'eager', sizes: '(min-width: 990px) 46vw, 100vw', widths: '600, 900, 1400', alt: page.title }}
+      {%- else -%}
+        <img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="AsadDevLabs facial contouring ritual" width="900" height="1125" fetchpriority="high">
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<div class="asad-four-tone-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">{{ section.settings.pillars_eyebrow }}</span><h2 class="h2">{{ section.settings.pillars_heading }}</h2></div>
+    </div>
+    <div class="about-pillars">
+      {%- for block in section.blocks -%}
+        <article class="about-pillar reveal" style="--d:{{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+          <span class="about-pillar__num">0{{ forloop.index }} / {{ block.settings.tag }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="section about-craft">
+  <svg class="bauhaus-mark bauhaus-mark--dark" style="right:-48px;bottom:-48px;width:380px;height:380px;" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+    <circle cx="240" cy="240" r="130" fill="#de9662"/>
+    <rect x="0" y="236" width="380" height="10" fill="#fffbf0"/>
+    <rect x="234" y="0" width="12" height="380" fill="#cf632a"/>
+  </svg>
+  <div class="wrap about-craft__grid">
+    <div class="about-craft__img reveal-img">
+      {%- if section.settings.craft_image -%}
+        {{ section.settings.craft_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '600, 900, 1200', alt: section.settings.craft_heading }}
+      {%- else -%}
+        <img src="{{ 'adl-wrap-detail.jpg' | asset_url }}" alt="Breathable contour knit craftsmanship detail" width="900" height="860" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">{{ section.settings.craft_eyebrow }}</span>
+      <h2 class="h2">{{ section.settings.craft_heading }}</h2>
+      <p class="lede">{{ section.settings.craft_text }}</p>
+      {%- if page.content != blank -%}
+        <div class="lede" style="margin-top:16px;">{{ page.content }}</div>
+      {%- endif -%}
+      <div class="about-metrics">
+        <div class="about-metric"><b>10 min</b><span>Daily Ritual Time</span></div>
+        <div class="about-metric"><b>30 °C</b><span>Washable Knit Care</span></div>
+        <div class="about-metric"><b>0</b><span>Needles or Clinics</span></div>
+        <div class="about-metric"><b>100%</b><span>30-Day Refund Guarantee</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Page",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "01 // Our Story" },
+    { "type": "inline_richtext", "id": "heading", "label": "Hero heading", "default": "Calm contours, <em>engineered</em> without needles." },
+    { "type": "textarea", "id": "intro", "label": "Hero intro", "default": "AsadDevLabs was founded on a quiet conviction: daily facial wellness should feel restorative, breathable, and tactile rather than clinical or invasive. Every tool in our studio is sculpted around ten unhurried minutes a day." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "primary_label", "label": "Primary CTA label", "default": "Shop Collection" },
+    { "type": "url", "id": "primary_link", "label": "Primary CTA link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary CTA label", "default": "Explore The Ritual" },
+    { "type": "text", "id": "stat_1_value", "label": "Stat 1 value", "default": "12,000+" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 label", "default": "Daily Ritualists" },
+    { "type": "text", "id": "stat_2_value", "label": "Stat 2 value", "default": "4.9 / 5" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 label", "default": "Verified Rating" },
+    { "type": "text", "id": "stat_3_value", "label": "Stat 3 value", "default": "30 Days" },
+    { "type": "text", "id": "stat_3_label", "label": "Stat 3 label", "default": "Risk-Free Trial" },
+    { "type": "text", "id": "pillars_eyebrow", "label": "Pillars eyebrow", "default": "02 // Design Principles" },
+    { "type": "inline_richtext", "id": "pillars_heading", "label": "Pillars heading", "default": "Built around <em>real skin</em> and quiet ergonomics." },
+    { "type": "text", "id": "craft_eyebrow", "label": "Craft eyebrow", "default": "03 // Studio Architecture" },
+    { "type": "inline_richtext", "id": "craft_heading", "label": "Craft heading", "default": "Obsessive detail, <em>zero clutter.</em>" },
+    { "type": "textarea", "id": "craft_text", "label": "Craft text", "default": "From the ear-contour relief stitch on our Contour Lift Wrap to our cold-pressed Golden Radiance Oil, every millimeter is tuned for uniform tension, effortless hygiene, and calm tactile feedback." },
+    { "type": "image_picker", "id": "craft_image", "label": "Craft image" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Design pillar",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "NON-INVASIVE" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Needle-Free Lift" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Balanced compression and upward lymphatic sweeps support cleaner jawline posture without appointments, downtime, or harsh devices." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Page",
+      "blocks": [
+        { "type": "pillar", "settings": { "tag": "NON-INVASIVE", "title": "Needle-Free Lift", "text": "Balanced compression and upward lymphatic sweeps support cleaner jawline posture without appointments, downtime, or harsh devices." } },
+        { "type": "pillar", "settings": { "tag": "MATERIALITY", "title": "Breathable Knit & Wood", "text": "We pair silky moisture-wicking micro-weave textiles with hand-finished botanical brushes tested for sensitive skin and overnight wear." } },
+        { "type": "pillar", "settings": { "tag": "CONSISTENCY", "title": "Ten-Minute Rhythm", "text": "Results come from rituals you actually enjoy repeating. Every piece fits effortlessly beside your evening book or morning skincare shelf." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

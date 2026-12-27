@@ -1,0 +1,115 @@
+{% doc %}
+Renders the Material Design 3 predictive search modal with live Shopify Predictive Search API integration and empty-store fallback catalog.
+@example
+{% render 'search-modal' %}
+{% enddoc %}
+<aside class="search-modal" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}">
+  <div class="search-modal__top">
+    <form action="{{ routes.search_url }}" method="get" class="search-modal__bar" role="search">
+      <input type="hidden" name="type" value="product">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="visually-hidden" for="m3-search-input">{{ 'general.search' | t }}</label>
+      <input
+        id="m3-search-input"
+        type="search"
+        name="q"
+        class="search-modal__input"
+        data-search-input
+        placeholder="Search rituals, wraps, brushes, oils..."
+        autocomplete="off"
+      >
+      <button type="button" class="search-modal__clear" data-search-clear aria-label="Clear search" hidden>
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <span class="search-modal__kbd" aria-hidden="true">ESC</span>
+      <button type="button" class="cart-drawer__close" data-close aria-label="{{ 'general.close' | t }}">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </form>
+    <div class="search-modal__chips">
+      <span class="search-modal__chips-label">Popular</span>
+      <button type="button" class="search-chip" data-search-chip="Wrap">Contour Wrap</button>
+      <button type="button" class="search-chip" data-search-chip="Brush">Lymphatic Brush</button>
+      <button type="button" class="search-chip" data-search-chip="Oil">Golden Oil</button>
+      <button type="button" class="search-chip" data-search-chip="Guide">Ritual Guide</button>
+    </div>
+  </div>
+  <div class="search-modal__body">
+    <div class="search-modal__status">
+      <span data-search-status>Recommended Rituals</span>
+      <span>Press Enter for full results</span>
+    </div>
+    <div class="search-results" data-search-results></div>
+  </div>
+  <script type="application/json" data-search-catalog>
+    {%- if collections['all'].products_count > 0 -%}
+      [
+        {%- for p in collections['all'].products limit: 8 -%}
+          {
+            "id": {{ p.selected_or_first_available_variant.id | json }},
+            "title": {{ p.title | json }},
+            "subtitle": {{ p.type | default: 'AsadDevLabs Ritual' | json }},
+            "price": {{ p.price | json }},
+            "image": {{ p.featured_media | image_url: width: 200 | json }},
+            "url": {{ p.url | json }},
+            "tags": {{ p.tags | join: ' ' | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    {%- else -%}
+      [
+        {
+          "id": "wrap",
+          "title": "Contour Lift Wrap",
+          "subtitle": "Breathable sculpting chin band",
+          "variant": "Sand",
+          "price": 3999,
+          "image": {{ 'adl-wrap.jpg' | asset_url | json }},
+          "url": "#product",
+          "view": "product",
+          "tags": "bestseller wrap contour chin jawline lift"
+        },
+        {
+          "id": "brush",
+          "title": "Lymphatic Facial Brush",
+          "subtitle": "Gentle drainage for jaw and neck",
+          "price": 2999,
+          "image": {{ 'adl-brush.jpg' | asset_url | json }},
+          "url": "#product",
+          "view": "product",
+          "tags": "new brush lymphatic drainage jaw neck"
+        },
+        {
+          "id": "oil",
+          "title": "Golden Radiance Oil",
+          "subtitle": "Botanical slip and deep nourishment",
+          "price": 3499,
+          "image": {{ 'adl-oil.jpg' | asset_url | json }},
+          "url": "#product",
+          "view": "product",
+          "tags": "sale oil botanical glow radiance"
+        },
+        {
+          "id": "kabuki",
+          "title": "Dome Kabuki Brush",
+          "subtitle": "For a seamless sculpted finish",
+          "price": 2499,
+          "image": {{ 'adl-kabuki.jpg' | asset_url | json }},
+          "url": "#product",
+          "view": "product",
+          "tags": "brush kabuki sculpted finish"
+        },
+        {
+          "id": "ebook",
+          "title": "The AsadDevLabs Ritual Digital Guide",
+          "subtitle": "30-day blueprint for calmer contours",
+          "price": 1999,
+          "image": {{ 'adl-ebook.jpg' | asset_url | json }},
+          "url": "#product",
+          "view": "product",
+          "tags": "digital guide ebook ritual 30 day"
+        }
+      ]
+    {%- endif -%}
+  </script>
+</aside>

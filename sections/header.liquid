@@ -7,6 +7,7 @@
   if collections['all'].products_count > 0
     assign is_empty_store = false
   endif
+  assign about_url = pages['about'].url | default: '/pages/about'
 -%}
 <div class="site-top{% if template.name != 'index' and template.name != '404' %} is-solid{% endif %}">
   {%- if section.settings.announcements != blank -%}
@@ -24,31 +25,55 @@
     </div>
   {%- endif -%}
   <header class="hdr">
-    <div>
-      <nav class="hdr__nav" aria-label="{{ 'general.menu' | t }}">
-        {%- if is_empty_store == false and section.settings.menu.links.size > 0 -%}
-          {%- for link in section.settings.menu.links -%}
-            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
-          {%- endfor -%}
-        {%- else -%}
-          <a href="{{ routes.root_url }}" data-switch-view="home">Home</a>
-          <a href="#product" data-switch-view="product">Bestseller</a>
-          <a href="#ritual" data-switch-view="home">The Ritual</a>
-          <a href="#philosophy" data-switch-view="home">About</a>
-        {%- endif -%}
-      </nav>
-      <button type="button" class="hdr__menu hdr__icon" data-open=".mnav" aria-label="{{ 'general.menu' | t }}"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
-    </div>
-    <a href="{{ routes.root_url }}"{% if is_empty_store %} data-switch-view="home"{% endif %} class="hdr__logo" aria-label="{{ brand_name }}">{% render 'logo' %}</a>
-    <div class="hdr__icons">
-      <a href="{{ routes.search_url }}" class="hdr__icon hide-m" aria-label="{{ 'general.search' | t }}"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></a>
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="hdr__icon hide-m" aria-label="{{ 'general.account' | t }}"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></a>
-      {%- endif -%}
-      <a href="{{ routes.cart_url }}" class="hdr__icon" data-open=".cart-drawer" aria-label="{{ 'cart.title' | t }}">
-        <svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>
-        <span class="hdr__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+    {%- if settings.logo -%}
+      <a href="{{ routes.root_url }}"{% if is_empty_store %} data-switch-view="home"{% endif %} class="hdr__tab hdr__tab--custom" aria-label="{{ brand_name }}">
+        {{ settings.logo | image_url: width: 320 | image_tag: alt: brand_name, width: settings.logo_width, height: null, loading: 'eager' }}
       </a>
+    {%- else -%}
+      <a href="{{ routes.root_url }}"{% if is_empty_store %} data-switch-view="home"{% endif %} class="hdr__tab" aria-label="{{ brand_name }}">
+        <img src="{{ 'asad-tab-dark.png' | asset_url }}" alt="{{ brand_name }} monogram" width="62" height="62" loading="eager">
+      </a>
+    {%- endif -%}
+
+    <div class="hdr__dock-wrap">
+      <nav class="hdr__dock" aria-label="{{ 'general.menu' | t }}">
+        <div class="hdr__segmented">
+          {%- if is_empty_store == false and section.settings.menu.links.size > 0 -%}
+            {%- for link in section.settings.menu.links -%}
+              <a href="{{ link.url }}" class="hdr__seg hdr__seg--page"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.root_url }}#collection" data-switch-view="home" class="hdr__seg hdr__seg--page{% if template.name == 'index' %} is-active{% endif %}">
+              <svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Shop</span>
+            </a>
+            <a href="#product" data-switch-view="product" class="hdr__seg hdr__seg--page{% if template.name == 'product' %} is-active{% endif %}">
+              <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Bestseller</span>
+            </a>
+            <a href="{{ routes.root_url }}#ritual" data-switch-view="home" class="hdr__seg hdr__seg--page">
+              <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>The Ritual</span>
+            </a>
+            <a href="{{ about_url }}" data-switch-view="about" class="hdr__seg hdr__seg--page{% if template.suffix == 'about' %} is-active{% endif %}">
+              <svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span>
+            </a>
+          {%- endif -%}
+
+          <button type="button" class="hdr__seg hdr__seg--util hdr__seg--divider" data-open=".search-modal" aria-label="{{ 'general.search' | t }}" title="{{ 'general.search' | t }} (/)">
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          </button>
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{{ routes.account_url }}" class="hdr__seg hdr__seg--util hdr__seg--hide-m" aria-label="{{ 'general.account' | t }}" title="{{ 'general.account' | t }}">
+              <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+            </a>
+          {%- endif -%}
+          <a href="{{ routes.cart_url }}" class="hdr__seg hdr__seg--util hdr__seg--cart" data-open=".cart-drawer" aria-label="{{ 'cart.title' | t }}" title="{{ 'cart.title' | t }}">
+            <svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>
+            <span class="hdr__badge" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+          </a>
+          <button type="button" class="hdr__seg hdr__seg--util hdr__seg--menu" data-open=".mnav" aria-label="{{ 'general.menu' | t }}">
+            <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </nav>
     </div>
   </header>
 </div>
@@ -61,10 +86,10 @@
         <a href="{{ link.url }}">{{ link.title }}</a>
       {%- endfor -%}
     {%- else -%}
-      <a href="{{ routes.root_url }}" data-switch-view="home" data-close>Home</a>
+      <a href="{{ routes.root_url }}#collection" data-switch-view="home" data-close>Shop</a>
       <a href="#product" data-switch-view="product" data-close>Bestseller</a>
-      <a href="#ritual" data-switch-view="home" data-close>The Ritual</a>
-      <a href="#philosophy" data-switch-view="home" data-close>About</a>
+      <a href="{{ routes.root_url }}#ritual" data-switch-view="home" data-close>The Ritual</a>
+      <a href="{{ about_url }}" data-switch-view="about" data-close>About</a>
     {%- endif -%}
   </nav>
   <div class="mnav__foot">{{ settings.contact_email | default: 'asadlawliet@gmail.com' }}</div>

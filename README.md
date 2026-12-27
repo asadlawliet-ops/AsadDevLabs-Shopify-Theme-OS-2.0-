@@ -13,7 +13,7 @@ Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT 
 ![Locales](https://img.shields.io/badge/Locales-EN%20%7C%20DE-7e4d2d)
 ![License](https://img.shields.io/badge/license-MIT-0e0e0e)
 
-**[Live Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/)** · **[Product Page Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/demo/product.html)** · **[AsadDevLabs](https://www.asaddevlabs.site/)**
+**[Live Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/)** · **[Product Page →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/demo/product.html)** · **[About Page →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/demo/about.html)** · **[AsadDevLabs](https://www.asaddevlabs.site/)**
 
 </div>
 
@@ -50,7 +50,8 @@ Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT 
 | Feature | Details |
 | --- | --- |
 | **Official Material 3 + Bauhaus System** | Compiled `asad-m3-tokens.css`, `Outfit` (600/700/800) headlines, `Roboto` UI copy, `JetBrains Mono` metrics/indices, pill buttons, expressive `28px 28px 28px 8px` cards, 4-tone structural hairlines, and ultra-muted flat-matte Bauhaus geometric accents |
-| **23 Modular OS 2.0 Sections** | Hero, marquee ticker, editorial manifesto, featured collection, sticky Dark Obsidian 3-step ritual, testimonial rail, digital spotlight, rotating guarantee seal, newsletter, full PDP, comparison matrix, FAQ accordion, password gate, search, cart, and 404 |
+| **Floating Pill Nav & M3 Search** | Flush top-left `A°` monogram corner tab paired with a unified top-right Material 3 segmented pill dock (pages + Search + Account + Cart) and a live Predictive Search overlay (`/search/suggest.json` + instant static demo search with quick-add) |
+| **24 Modular OS 2.0 Sections** | Hero, marquee ticker, editorial manifesto, featured collection, sticky Dark Obsidian 3-step ritual, testimonial rail, digital spotlight, rotating guarantee seal, newsletter, full PDP, dedicated About page (`templates/page.about.json`), comparison matrix, FAQ accordion, password gate, search, cart, and 404 |
 | **Unified Ajax Cart Drawer** | Live free-shipping progress bar with unlocked green state, header + drawer item counts, interactive `- 1 +` pill steppers and `Remove` via `/cart/change.js`, XSS-safe DOM rendering (`createElement` + `textContent`), plus offline local cart state for static demos |
 | **High-Converting PDP** | Scroll-snap media gallery with counter, color swatches, bundle option cards with dynamic compare-at savings, live dispatch ETA countdown, sticky ATC bar, and collapsible detail tabs |
 | **Multi-Language i18n** | English (`en.default.json`) default with full German (`de.json`) locale file ready for Shopify Markets |

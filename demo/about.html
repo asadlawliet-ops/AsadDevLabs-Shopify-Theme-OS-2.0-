@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-asad-theme="light" class="asad-m3-app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffbf0">
+<title>About Us | AsadDevLabs</title>
+<meta name="description" content="Our philosophy, materials, and studio architecture behind the AsadDevLabs luxury wellness Shopify OS 2.0 theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/asad-m3-tokens.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="preload" as="image" href="../assets/adl-ritual.jpg" fetchpriority="high">
+</head>
+<body class="tpl-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 8h17M3.5 16h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="site-top is-solid">
+  <div class="announce" role="region" aria-label="Announcements">
+    <div class="announce__track">
+      <div class="announce__item"><span><b>Seasonal Edit:</b> 10% off your first ritual with code <code>RITUAL10</code></span><i class="announce__dot"></i><span>Free shipping over $49</span><i class="announce__dot"></i><span>30-day results guarantee</span><i class="announce__dot"></i><span>Trusted by 12,000+ daily ritualists</span><i class="announce__dot"></i></div>
+      <div class="announce__item" aria-hidden="true"><span><b>Seasonal Edit:</b> 10% off your first ritual with code <code>RITUAL10</code></span><i class="announce__dot"></i><span>Free shipping over $49</span><i class="announce__dot"></i><span>30-day results guarantee</span><i class="announce__dot"></i><span>Trusted by 12,000+ daily ritualists</span><i class="announce__dot"></i></div>
+    </div>
+  </div>
+  <header class="hdr">
+    <a href="index.html" class="hdr__tab" aria-label="AsadDevLabs Home">
+      <img src="../assets/asad-tab-dark.png" alt="AsadDevLabs monogram" width="62" height="62">
+    </a>
+    <div class="hdr__dock-wrap">
+      <nav class="hdr__dock" aria-label="Primary navigation">
+        <div class="hdr__segmented">
+          <a href="index.html#collection" class="hdr__seg hdr__seg--page"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Shop</span></a>
+          <a href="product.html" class="hdr__seg hdr__seg--page"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Bestseller</span></a>
+          <a href="index.html#ritual" class="hdr__seg hdr__seg--page"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>The Ritual</span></a>
+          <a href="about.html" class="hdr__seg hdr__seg--page" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a>
+          <button type="button" class="hdr__seg hdr__seg--util hdr__seg--divider" data-open=".search-modal" aria-label="Search" title="Search (/)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <a href="#account" class="hdr__seg hdr__seg--util hdr__seg--hide-m" data-demo-account aria-label="Account" title="Account"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></a>
+          <a href="#" class="hdr__seg hdr__seg--util hdr__seg--cart" data-open=".cart-drawer" aria-label="Cart" title="Cart"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="hdr__badge" data-cart-count hidden>0</span></a>
+          <button type="button" class="hdr__seg hdr__seg--util hdr__seg--menu" data-open=".mnav" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section class="about-hero">
+    <svg class="bauhaus-mark" style="right:-60px;top:60px;width:360px;height:360px;" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+      <path d="M360 0H60A300 300 0 0 0 360 300Z" fill="#7e4d2d"/>
+      <circle cx="150" cy="180" r="64" fill="#cf632a"/>
+      <rect x="0" y="176" width="360" height="8" fill="#0e0e0e"/>
+    </svg>
+    <div class="wrap about-hero__grid">
+      <div>
+        <span class="eyebrow">01 // Our Story</span>
+        <h1 class="about-hero__title">Calm contours, <em>engineered</em> without needles.</h1>
+        <p class="lede">AsadDevLabs was founded on a quiet conviction: daily facial wellness should feel restorative, breathable, and tactile rather than clinical or invasive. Every tool in our studio is sculpted around ten unhurried minutes a day.</p>
+        <div class="hero__ctas">
+          <a href="product.html" class="btn">Explore Bestseller <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="index.html#collection" class="btn btn--ghost">Shop Collection</a>
+        </div>
+        <div class="about-hero__meta">
+          <div><b>12,000+</b><span>Daily Ritualists</span></div>
+          <div><b>4.9 / 5</b><span>Verified Rating</span></div>
+          <div><b>30 Days</b><span>Risk-Free Trial</span></div>
+        </div>
+      </div>
+      <div class="about-hero__media">
+        <img src="../assets/adl-ritual.jpg" alt="AsadDevLabs facial contouring ritual in natural morning light" width="900" height="1125" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+  <div class="asad-four-tone-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><span class="eyebrow">02 // Design Principles</span><h2 class="h2">Built around <em>real skin</em> and quiet ergonomics.</h2></div>
+      </div>
+      <div class="about-pillars">
+        <article class="about-pillar reveal">
+          <span class="about-pillar__num">01 / NON-INVASIVE</span>
+          <h3>Needle-Free Lift</h3>
+          <p>Balanced compression and upward lymphatic sweeps support cleaner jawline posture without appointments, downtime, or harsh devices.</p>
+        </article>
+        <article class="about-pillar reveal" style="--d:.08s">
+          <span class="about-pillar__num">02 / MATERIALITY</span>
+          <h3>Breathable Knit &amp; Wood</h3>
+          <p>We pair silky moisture-wicking micro-weave textiles with hand-finished botanical brushes tested for sensitive skin and overnight wear.</p>
+        </article>
+        <article class="about-pillar reveal" style="--d:.16s">
+          <span class="about-pillar__num">03 / CONSISTENCY</span>
+          <h3>Ten-Minute Rhythm</h3>
+          <p>Results come from rituals you actually enjoy repeating. Every piece fits effortlessly beside your evening book or morning skincare shelf.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-craft">
+    <svg class="bauhaus-mark bauhaus-mark--dark" style="right:-48px;bottom:-48px;width:380px;height:380px;" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+      <circle cx="240" cy="240" r="130" fill="#de9662"/>
+      <rect x="0" y="236" width="380" height="10" fill="#fffbf0"/>
+      <rect x="234" y="0" width="12" height="380" fill="#cf632a"/>
+    </svg>
+    <div class="wrap about-craft__grid">
+      <div class="about-craft__img reveal-img">
+        <img src="../assets/adl-wrap-detail.jpg" alt="Close-up of breathable ergonomic contour knit" width="900" height="860" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">03 // Studio Architecture</span>
+        <h2 class="h2">Obsessive detail, <em>zero clutter.</em></h2>
+        <p class="lede">From the ear-contour relief stitch on our Contour Lift Wrap to our cold-pressed Golden Radiance Oil, every millimeter is tuned for uniform tension, effortless hygiene, and calm tactile feedback.</p>
+        <div class="about-metrics">
+          <div class="about-metric"><b>10 min</b><span>Daily Ritual Time</span></div>
+          <div class="about-metric"><b>30 °C</b><span>Washable Knit Care</span></div>
+          <div class="about-metric"><b>0</b><span>Needles or Clinics</span></div>
+          <div class="about-metric"><b>100%</b><span>30-Day Refund Guarantee</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guarantee">
+    <svg class="bauhaus-mark" style="right:-54px;bottom:-54px;width:340px;height:340px;" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+      <path d="M340 340H40A300 300 0 0 1 340 40Z" fill="#de9662"/>
+      <circle cx="190" cy="190" r="88" stroke="#0e0e0e" stroke-width="10"/>
+      <rect x="0" y="240" width="340" height="8" fill="#7e4d2d"/>
+    </svg>
+    <div class="wrap">
+      <div class="guarantee__seal reveal">
+        <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ring-about" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text textLength="800" lengthAdjust="spacing"><textPath href="#ring-about">Love your results or your money back · 30-day guarantee ·</textPath></text></svg>
+        <div class="guarantee__core"><b>30</b><span>Days</span></div>
+      </div>
+      <h2 class="h2 reveal">Your results, <em>or your money back.</em></h2>
+      <p class="lede reveal">Experience the AsadDevLabs ritual at your own pace for 30 days. If you are not delighted, send us a note for a full refund with no questions asked.</p>
+      <a href="product.html" class="btn btn--ghost reveal">Try risk-free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section news">
+    <svg class="bauhaus-mark" style="right:4%;top:-20px;width:280px;height:280px;" viewBox="0 0 280 280" fill="none" aria-hidden="true">
+      <rect x="130" y="0" width="150" height="150" fill="#7e4d2d"/>
+      <circle cx="130" cy="150" r="90" fill="#cf632a"/>
+      <rect x="0" y="144" width="280" height="8" fill="#0e0e0e"/>
+    </svg>
+    <div class="wrap news__grid">
+      <div class="reveal"><span class="eyebrow">The AsadDevLabs Circle</span><h2 class="h2" style="margin-top:16px">10% off your <br><em>first order.</em></h2></div>
+      <div class="reveal" style="--d:.1s">
+        <p class="lede" style="margin:0 0 24px">Ritual notes, seasonal guides, and early access. Sent once a month, never noisy.</p>
+        <form class="news__form" data-demo-form data-success="Welcome to the AsadDevLabs Circle.">
+          <label class="visually-hidden" for="nl-email-about">Email</label>
+          <input id="nl-email-about" type="email" placeholder="Enter your email address" required autocomplete="email">
+          <button type="submit">Subscribe <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="news__fine">By subscribing, you agree to our privacy policy. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="asad-four-tone-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <span class="logo"><img class="logo__img" src="../assets/asad-logo-light.png" alt="" width="34" height="34" loading="lazy"><span class="logo__word">ASADDEVLABS</span></span>
+        <p>Gentle sculpting rituals for a visibly defined jawline, with no needles and no downtime. Crafted with care by AsadDevLabs.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="index.html#collection">All Products</a></li><li><a href="product.html">Contour Lift Wrap</a></li><li><a href="index.html#collection">Lymphatic Brush</a></li><li><a href="index.html#collection">Golden Oil</a></li><li><a href="index.html#collection">Digital Guide</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="product.html#reviews">Reviews</a></li><li><a href="product.html">Shipping</a></li><li><a href="product.html">30-Day Guarantee</a></li><li><a href="mailto:asadlawliet@gmail.com">Contact</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">About Us</a></li><li><a href="https://www.asaddevlabs.site/" target="_blank" rel="noopener">AsadDevLabs</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© 2026 AsadDevLabs · asadlawliet@gmail.com</span>
+      <div class="pay"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Shop Pay</span></div>
+    </div>
+  </div>
+  <div class="ftr__word" aria-hidden="true">ASADDEVLABS</div>
+</footer>
+
+<div class="drawer-scrim"></div>
+<aside class="mnav" aria-label="Menu">
+  <button type="button" class="hdr__icon" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <nav class="mnav__links"><a href="index.html#collection">Shop</a><a href="product.html">Bestseller</a><a href="index.html#ritual">The Ritual</a><a href="about.html" data-close>About</a><a href="https://www.asaddevlabs.site/" target="_blank" rel="noopener">AsadDevLabs</a></nav>
+  <div class="mnav__foot">asadlawliet@gmail.com</div>
+</aside>
+<aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Your cart" data-free-shipping="4900" data-empty="Your cart is currently empty.">
+  <div class="cart-drawer__head">
+    <h2 class="cart-drawer__title">Your cart <span class="cart-drawer__count" data-cart-drawer-count>(0)</span></h2>
+    <button type="button" class="cart-drawer__close" data-close aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cart-drawer__ship"><span class="cart-drawer__ship-msg" data-ship-msg></span><div class="cart-drawer__bar"><span></span></div></div>
+  <div class="cart-drawer__body"></div>
+  <div class="cart-drawer__foot">
+    <div class="cart-drawer__total"><span>Subtotal</span><span data-cart-total>$0.00</span></div>
+    <p class="cart-drawer__note">Shipping and taxes calculated at checkout.</p>
+    <a href="#" class="btn btn--block">Checkout <svg class="i"><use href="#i-lock"/></svg></a>
+  </div>
+</aside>
+<aside class="search-modal" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-modal__top">
+    <form class="search-modal__bar" role="search" onsubmit="return false;">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="visually-hidden" for="m3-search-input">Search</label>
+      <input id="m3-search-input" type="search" class="search-modal__input" data-search-input placeholder="Search rituals, wraps, brushes, oils..." autocomplete="off">
+      <button type="button" class="search-modal__clear" data-search-clear aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <span class="search-modal__kbd" aria-hidden="true">ESC</span>
+      <button type="button" class="cart-drawer__close" data-close aria-label="Close search"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </form>
+    <div class="search-modal__chips">
+      <span class="search-modal__chips-label">Popular</span>
+      <button type="button" class="search-chip" data-search-chip="Wrap">Contour Wrap</button>
+      <button type="button" class="search-chip" data-search-chip="Brush">Lymphatic Brush</button>
+      <button type="button" class="search-chip" data-search-chip="Oil">Golden Oil</button>
+      <button type="button" class="search-chip" data-search-chip="Guide">Ritual Guide</button>
+    </div>
+  </div>
+  <div class="search-modal__body">
+    <div class="search-modal__status"><span data-search-status>Recommended Rituals</span><span>Instant M3 Search</span></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+  <script type="application/json" data-search-catalog>
+    [
+      {"id":"wrap","title":"Contour Lift Wrap","subtitle":"Breathable sculpting chin band","variant":"Sand","price":3999,"image":"../assets/adl-wrap.jpg","url":"product.html","tags":"bestseller wrap contour chin jawline lift"},
+      {"id":"brush","title":"Lymphatic Facial Brush","subtitle":"Gentle drainage for jaw and neck","price":2999,"image":"../assets/adl-brush.jpg","url":"product.html","tags":"new brush lymphatic drainage jaw neck"},
+      {"id":"oil","title":"Golden Radiance Oil","subtitle":"Botanical slip and deep nourishment","price":3499,"image":"../assets/adl-oil.jpg","url":"product.html","tags":"sale oil botanical glow radiance"},
+      {"id":"kabuki","title":"Dome Kabuki Brush","subtitle":"For a seamless sculpted finish","price":2499,"image":"../assets/adl-kabuki.jpg","url":"product.html","tags":"brush kabuki sculpted finish"},
+      {"id":"ebook","title":"The AsadDevLabs Ritual Digital Guide","subtitle":"30-day blueprint for calmer contours","price":1999,"image":"../assets/adl-ebook.jpg","url":"product.html","tags":"digital guide ebook ritual 30 day"}
+    ]
+  </script>
+</aside>
+<div class="toast" role="status"></div>
+<script src="../assets/theme.js" defer></script>
+</body>
+</html>

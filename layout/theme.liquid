@@ -53,12 +53,18 @@
           <div data-view-panel="product" hidden>
             {% render 'product-showcase' %}
           </div>
+          <div data-view-panel="about" hidden>
+            {% render 'about-showcase' %}
+          </div>
         {%- elsif template.name == 'product' -%}
           <div data-view-panel="home" hidden>
             {% render 'home-showcase' %}
           </div>
           <div data-view-panel="product">
             {{ content_for_layout }}
+          </div>
+          <div data-view-panel="about" hidden>
+            {% render 'about-showcase' %}
           </div>
         {%- else -%}
           {{ content_for_layout }}
@@ -69,10 +75,12 @@
     </main>
     {% section 'footer' %}
     {% render 'cart-drawer' %}
+    {% render 'search-modal' %}
     {%- if is_empty_store and settings.enable_demo_switcher != false -%}
       <div class="view-switcher" role="radiogroup" aria-label="Switch storefront view">
         <button type="button" role="radio" aria-checked="true" class="view-switcher__btn is-active" data-switch-view="home">Home</button>
         <button type="button" role="radio" aria-checked="false" class="view-switcher__btn" data-switch-view="product">Product</button>
+        <button type="button" role="radio" aria-checked="false" class="view-switcher__btn" data-switch-view="about">About</button>
       </div>
     {%- endif -%}
     <div class="toast" role="status"></div>

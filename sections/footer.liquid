@@ -36,7 +36,7 @@
         <div>
           <h4>The Studio</h4>
           <ul>
-            <li><a href="#philosophy" data-switch-view="home">Our Philosophy</a></li>
+            <li><a href="{{ pages['about'].url | default: '/pages/about' }}" data-switch-view="about">About Us</a></li>
             <li><a href="#ritual" data-switch-view="home">The 10-Minute Ritual</a></li>
             <li><a href="#collection" data-switch-view="home">Bestsellers</a></li>
             <li><a href="mailto:{{ settings.contact_email | default: 'asadlawliet@gmail.com' }}">Contact</a></li>
