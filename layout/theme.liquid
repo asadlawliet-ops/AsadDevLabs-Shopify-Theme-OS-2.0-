@@ -30,6 +30,9 @@
     {%- endif -%}
     {%- if settings.favicon -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'asad-logo-dark.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'asad-logo-dark.png' | asset_url }}">
     {%- endif -%}
     {% render 'seo-meta' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">

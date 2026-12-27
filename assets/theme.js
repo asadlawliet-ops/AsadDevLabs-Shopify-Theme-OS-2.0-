@@ -560,6 +560,69 @@
     });
   });
 
+  /* Floating Trackless Material 3 Scrollbar Thumb (Draggable, Zero Native Track Container) */
+  if (window.matchMedia && !window.matchMedia('(pointer: coarse)').matches) {
+    const thumb = document.createElement('div');
+    thumb.className = 'm3-scroll-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(thumb);
+
+    const PAD = 8;
+    let rafId = 0;
+    let dragging = false;
+    let dragStartY = 0;
+    let dragStartScroll = 0;
+
+    const syncThumb = () => {
+      rafId = 0;
+      const vh = window.innerHeight;
+      const sh = document.documentElement.scrollHeight;
+      const maxScroll = sh - vh;
+      if (maxScroll <= 10) { thumb.hidden = true; return; }
+      thumb.hidden = false;
+      const trackH = vh - PAD * 2;
+      const thumbH = Math.max(54, Math.min(180, (vh / sh) * trackH));
+      const ratio = window.scrollY / maxScroll;
+      const topY = PAD + ratio * (trackH - thumbH);
+      thumb.style.height = `${thumbH.toFixed(1)}px`;
+      thumb.style.transform = `translate3d(0, ${topY.toFixed(1)}px, 0)`;
+    };
+
+    const scheduleSync = () => { if (!rafId) rafId = requestAnimationFrame(syncThumb); };
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    window.addEventListener('load', scheduleSync);
+
+    thumb.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      dragStartY = e.clientY;
+      dragStartScroll = window.scrollY;
+      thumb.classList.add('is-dragging');
+      thumb.setPointerCapture(e.pointerId);
+    });
+    thumb.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const vh = window.innerHeight;
+      const sh = document.documentElement.scrollHeight;
+      const maxScroll = sh - vh;
+      const trackH = vh - PAD * 2;
+      const thumbH = thumb.getBoundingClientRect().height;
+      const usable = Math.max(1, trackH - thumbH);
+      const deltaY = e.clientY - dragStartY;
+      const nextScroll = dragStartScroll + (deltaY / usable) * maxScroll;
+      window.scrollTo({ top: Math.max(0, Math.min(maxScroll, nextScroll)), behavior: 'instant' });
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      thumb.classList.remove('is-dragging');
+    };
+    thumb.addEventListener('pointerup', endDrag);
+    thumb.addEventListener('pointercancel', endDrag);
+    syncThumb();
+  }
+
   $$('[data-eta]').forEach((eta) => {
     const cutoff = Number(eta.dataset.cutoff || 14);
     const days = Number(eta.dataset.days || 2);

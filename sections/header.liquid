@@ -31,7 +31,7 @@
       </a>
     {%- else -%}
       <a href="{{ routes.root_url }}"{% if is_empty_store %} data-switch-view="home"{% endif %} class="hdr__tab" aria-label="{{ brand_name }}">
-        <img src="{{ 'asad-tab-dark.png' | asset_url }}" alt="{{ brand_name }} monogram" width="62" height="62" loading="eager">
+        <img src="{{ 'asad-tab-dark.png' | asset_url }}" alt="{{ brand_name }} monogram" width="66" height="66" loading="eager">
       </a>
     {%- endif -%}
 
@@ -44,33 +44,33 @@
             {%- endfor -%}
           {%- else -%}
             <a href="{{ routes.root_url }}#collection" data-switch-view="home" class="hdr__seg hdr__seg--page{% if template.name == 'index' %} is-active{% endif %}">
-              <svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Shop</span>
+              <svg class="i--m3" aria-hidden="true"><use href="#i-m3-storefront"/></svg><span>Shop</span>
             </a>
             <a href="#product" data-switch-view="product" class="hdr__seg hdr__seg--page{% if template.name == 'product' %} is-active{% endif %}">
-              <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Bestseller</span>
+              <svg class="i--m3" aria-hidden="true"><use href="#i-m3-sparkle"/></svg><span>Bestseller</span>
             </a>
             <a href="{{ routes.root_url }}#ritual" data-switch-view="home" class="hdr__seg hdr__seg--page">
-              <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>The Ritual</span>
+              <svg class="i--m3" aria-hidden="true"><use href="#i-m3-spa"/></svg><span>The Ritual</span>
             </a>
             <a href="{{ about_url }}" data-switch-view="about" class="hdr__seg hdr__seg--page{% if template.suffix == 'about' %} is-active{% endif %}">
-              <svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>About</span>
+              <svg class="i--m3" aria-hidden="true"><use href="#i-m3-about"/></svg><span>About</span>
             </a>
           {%- endif -%}
 
           <button type="button" class="hdr__seg hdr__seg--util hdr__seg--divider" data-open=".search-modal" aria-label="{{ 'general.search' | t }}" title="{{ 'general.search' | t }} (/)">
-            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <svg class="i--m3" aria-hidden="true"><use href="#i-m3-search"/></svg>
           </button>
           {%- if shop.customer_accounts_enabled -%}
             <a href="{{ routes.account_url }}" class="hdr__seg hdr__seg--util hdr__seg--hide-m" aria-label="{{ 'general.account' | t }}" title="{{ 'general.account' | t }}">
-              <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+              <svg class="i--m3" aria-hidden="true"><use href="#i-m3-person"/></svg>
             </a>
           {%- endif -%}
           <a href="{{ routes.cart_url }}" class="hdr__seg hdr__seg--util hdr__seg--cart" data-open=".cart-drawer" aria-label="{{ 'cart.title' | t }}" title="{{ 'cart.title' | t }}">
-            <svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>
+            <svg class="i--m3" aria-hidden="true"><use href="#i-m3-bag"/></svg>
             <span class="hdr__badge" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
           </a>
           <button type="button" class="hdr__seg hdr__seg--util hdr__seg--menu" data-open=".mnav" aria-label="{{ 'general.menu' | t }}">
-            <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="i--m3" aria-hidden="true"><use href="#i-m3-menu"/></svg>
           </button>
         </div>
       </nav>
