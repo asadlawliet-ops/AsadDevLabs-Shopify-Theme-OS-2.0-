@@ -2,6 +2,10 @@
   <div class="hero__media">
     {%- if section.settings.image -%}
       {{ section.settings.image | image_url: width: 2400 | image_tag: fetchpriority: 'high', loading: 'eager', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400' }}
+    {%- elsif settings.style_preset == 'obsidian' -%}
+      <img src="{{ 'preset-obsidian-hero.jpg' | asset_url }}" alt="Obsidian Couture luxury skincare serum" width="1920" height="1080" fetchpriority="high">
+    {%- elsif settings.style_preset == 'botanical' -%}
+      <img src="{{ 'preset-botanical-hero.jpg' | asset_url }}" alt="Botanical Atelier luxury facial oil" width="1920" height="1080" fetchpriority="high">
     {%- else -%}
       <img src="{{ 'adl-hero.jpg' | asset_url }}" alt="" width="1920" height="1080" fetchpriority="high">
     {%- endif -%}
@@ -46,8 +50,16 @@
         </a>
       {%- else -%}
         <a href="#product" data-switch-view="product" class="hero__card">
-          <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64" loading="lazy">
-          <div><small>{{ section.settings.card_label }}</small><span>Contour Lift Wrap</span></div>
+          {%- if settings.style_preset == 'obsidian' -%}
+            <img src="{{ 'preset-obsidian-serum.jpg' | asset_url }}" alt="Peptide Night Elixir" width="64" height="64" loading="lazy">
+            <div><small>{{ section.settings.card_label }}</small><span>Peptide Night Elixir</span></div>
+          {%- elsif settings.style_preset == 'botanical' -%}
+            <img src="{{ 'preset-botanical-serum.jpg' | asset_url }}" alt="Botanical Renewal Oil" width="64" height="64" loading="lazy">
+            <div><small>{{ section.settings.card_label }}</small><span>Botanical Renewal Oil</span></div>
+          {%- else -%}
+            <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64" loading="lazy">
+            <div><small>{{ section.settings.card_label }}</small><span>Contour Lift Wrap</span></div>
+          {%- endif -%}
           <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       {%- endif -%}

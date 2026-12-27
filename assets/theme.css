@@ -112,7 +112,7 @@ body {
   background: var(--c-ivory);
   color: var(--c-ink);
   font-family: var(--f-body);
-  font-size: 15px;
+  font-size: var(--body-size, 15px);
   line-height: 1.6;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -184,9 +184,9 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
   font-style: normal;
   color: var(--c-brown);
 }
-.h1 { font-size: clamp(34px, 4.4vw, 64px); font-weight: 800; }
-.h2 { font-size: clamp(28px, 3.3vw, 48px); font-weight: 800; line-height: 1.04; }
-.h3 { font-size: clamp(20px, 1.9vw, 26px); font-weight: 700; line-height: 1.15; }
+.h1 { font-size: calc(clamp(36px, 4.6vw, 68px) * var(--heading-scale, 1)); font-weight: 800; }
+.h2 { font-size: calc(clamp(30px, 3.5vw, 52px) * var(--heading-scale, 1)); font-weight: 800; line-height: 1.04; }
+.h3 { font-size: calc(clamp(20px, 2vw, 28px) * var(--heading-scale, 1)); font-weight: 700; line-height: 1.15; }
 .lede { font-size: clamp(14px, 1.05vw, 16px); color: var(--c-mist); max-width: 52ch; line-height: 1.62; margin: 0; }
 
 /* Material 3 Pill Buttons */
@@ -343,29 +343,43 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
 }
 .hdr__tab--custom img { width: auto; max-height: 36px; object-fit: contain; }
 
-/* Unified Top-Right Floating Pill Nav Dock (Exact Portfolio ExhibitionDock Style in Light M3) */
+/* Unified Top-Right Floating Pill Nav Dock — Material 3 Expressive 2.5D Surface */
 .hdr__dock-wrap {
   pointer-events: auto;
-  padding: 12px var(--pad) 0 12px;
+  padding: 14px var(--pad) 0 12px;
   max-width: calc(100vw - 74px);
 }
 .hdr__dock {
   display: inline-flex;
-  padding: 4px;
+  padding: 6px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--c-line);
-  background: rgba(255, 251, 240, 0.92);
-  backdrop-filter: blur(16px) saturate(1.25);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25);
-  box-shadow: 0 10px 30px rgba(14, 14, 14, 0.14);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 8%, transparent);
+  background: color-mix(in srgb, var(--c-surface-lowest) 78%, var(--c-bone) 22%);
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 -1px 0 color-mix(in srgb, var(--c-ink) 6%, transparent) inset,
+    0 14px 36px -8px rgba(14, 14, 14, 0.18),
+    0 3px 10px -2px rgba(14, 14, 14, 0.08);
+  transition: box-shadow 260ms var(--ease), transform 260ms var(--ease), background-color 240ms var(--ease-std);
+}
+[data-theme="dark"] .hdr__dock {
+  border-color: rgba(255, 251, 240, 0.12);
+  background: color-mix(in srgb, var(--c-surface-lowest) 82%, var(--c-bone) 18%);
+  box-shadow:
+    0 1px 0 rgba(255, 251, 240, 0.1) inset,
+    0 18px 42px -10px rgba(0, 0, 0, 0.62),
+    0 0 0 1px color-mix(in srgb, var(--c-brown) 18%, transparent);
 }
 .hdr__segmented {
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--c-outline);
-  background: var(--c-surface-low);
-  overflow: hidden;
+  border: 0;
+  background: transparent;
+  overflow: visible;
 }
 .hdr__seg {
   position: relative;
@@ -374,32 +388,70 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 18px;
   border: 0;
-  border-right: 1px solid var(--c-line);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--c-mist);
   font-family: var(--f-body);
   font-size: 13.5px;
   font-weight: 500;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 200ms var(--ease), color 180ms ease;
+  transition:
+    background-color 220ms var(--ease),
+    color 180ms ease,
+    transform 240ms cubic-bezier(0.38, 1.21, 0.22, 1),
+    box-shadow 220ms var(--ease);
 }
-.hdr__seg:last-child { border-right: 0; }
 .hdr__seg .i { width: 18px; height: 18px; }
-.hdr__seg .i--m3 { width: 20px; height: 20px; }
-.hdr__seg:hover { background: var(--c-bone); color: var(--c-ink); }
+.hdr__seg .i--m3 { width: 19px; height: 19px; opacity: 0.85; transition: opacity 180ms ease; }
+.hdr__seg:hover {
+  background: color-mix(in srgb, var(--c-brown) 11%, transparent);
+  color: var(--c-ink);
+}
+.hdr__seg:hover .i--m3 { opacity: 1; }
+.hdr__seg:active { transform: scale(0.96); }
 .hdr__seg.is-active,
 .hdr__seg[aria-current="page"] {
   background: var(--c-brown);
   color: var(--c-on-brown);
   font-weight: 600;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 6px 16px -4px color-mix(in srgb, var(--c-brown) 48%, transparent);
 }
-.hdr__seg--util { padding: 0 15px; color: var(--c-ink); }
-.hdr__seg--util .i--m3 { width: 22px; height: 22px; }
-.hdr__seg--divider { border-left: 1px solid var(--c-outline); }
-.hdr__seg--cart { gap: 7px; padding: 0 16px; }
+.hdr__seg.is-active .i--m3,
+.hdr__seg[aria-current="page"] .i--m3 { opacity: 1; }
+.hdr__seg--util {
+  width: 44px;
+  padding: 0;
+  color: var(--c-ink);
+  background: color-mix(in srgb, var(--c-ink) 4%, transparent);
+}
+.hdr__seg--util:hover {
+  background: color-mix(in srgb, var(--c-brown) 14%, transparent);
+}
+.hdr__seg--util .i--m3 { width: 20px; height: 20px; }
+.hdr__seg--divider { margin-left: 6px; }
+.hdr__seg--divider::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 20px;
+  background: color-mix(in srgb, var(--c-ink) 14%, transparent);
+  pointer-events: none;
+}
+.hdr__seg--cart {
+  width: auto;
+  min-width: 44px;
+  gap: 7px;
+  padding: 0 14px;
+}
 .hdr__seg--menu { display: none; }
 .hdr__badge {
   min-width: 20px;

@@ -23,13 +23,27 @@
         endif
       -%}
       {%- if shown == 0 -%}
+        {%- liquid
+          assign p1_img = 'adl-wrap.jpg'
+          assign p1_title = 'Contour Lift Wrap'
+          assign p1_sub = 'Breathable sculpting chin band'
+          if settings.style_preset == 'obsidian'
+            assign p1_img = 'preset-obsidian-serum.jpg'
+            assign p1_title = 'Peptide Night Elixir'
+            assign p1_sub = 'Smoked-amber restorative concentrate'
+          elsif settings.style_preset == 'botanical'
+            assign p1_img = 'preset-botanical-serum.jpg'
+            assign p1_title = 'Botanical Renewal Oil'
+            assign p1_sub = 'Cold-pressed sage & squalane serum'
+          endif
+        -%}
         <article class="card reveal">
-          <a href="#product" data-switch-view="product" class="card__media"><span class="card__badge">{{ 'product.bestseller' | t }}</span><img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="Contour Lift Wrap" width="800" height="1000" loading="lazy"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
-          <button type="button" class="card__quick" data-quick-add data-id="wrap" data-title="Contour Lift Wrap" data-variant="Sand" data-price="3999" data-image="{{ 'adl-wrap.jpg' | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
+          <a href="#product" data-switch-view="product" class="card__media"><span class="card__badge">{{ 'product.bestseller' | t }}</span><img src="{{ p1_img | asset_url }}" alt="{{ p1_title }}" width="800" height="1000" loading="lazy"><img src="{{ 'adl-model-wrap.jpg' | asset_url }}" alt="" width="800" height="1000" loading="lazy"></a>
+          <button type="button" class="card__quick" data-quick-add data-id="wrap" data-title="{{ p1_title }}" data-variant="Signature" data-price="3999" data-image="{{ p1_img | asset_url }}"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'general.add_to_cart' | t }}</button>
           <div class="card__info">
             <div class="card__rating">{% render 'stars' %}2,418</div>
-            <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">Contour Lift Wrap</a></h3><span class="price">$39.99<s>$59.99</s></span></div>
-            <span class="card__sub">Breathable sculpting chin band</span>
+            <div class="card__row"><h3 class="card__title"><a href="#product" data-switch-view="product">{{ p1_title }}</a></h3><span class="price">$39.99<s>$59.99</s></span></div>
+            <span class="card__sub">{{ p1_sub }}</span>
           </div>
         </article>
         <article class="card reveal" style="--d:.08s">

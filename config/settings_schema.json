@@ -2,10 +2,99 @@
   {
     "name": "theme_info",
     "theme_name": "AsadDevLabs Theme",
-    "theme_version": "2.0.0",
+    "theme_version": "2.1.0",
     "theme_author": "AsadDevLabs",
     "theme_documentation_url": "https://www.asaddevlabs.site/",
     "theme_support_url": "https://www.asaddevlabs.site/"
+  },
+  {
+    "name": "Style Preset & Surface",
+    "settings": [
+      {
+        "type": "select",
+        "id": "style_preset",
+        "label": "Commercial style preset",
+        "info": "Switches showcase art direction, dark/light surface polarity, and M3 Expressive styling.",
+        "options": [
+          { "value": "editorial", "label": "Editorial Skincare (Warm Cream · Default)" },
+          { "value": "obsidian", "label": "Obsidian Couture (Dark Luxury)" },
+          { "value": "botanical", "label": "Botanical Atelier (Sage & Ivory)" }
+        ],
+        "default": "editorial"
+      },
+      {
+        "type": "select",
+        "id": "color_scheme_mode",
+        "label": "Surface mode",
+        "options": [
+          { "value": "light", "label": "Light surface" },
+          { "value": "dark", "label": "Dark obsidian surface" }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "M3 Expressive card corner radius",
+        "min": 12,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 28
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Page background", "default": "#fffbf0" },
+      { "type": "color", "id": "color_surface", "label": "Card & elevated surface", "default": "#ffffff" },
+      { "type": "color", "id": "color_surface_alt", "label": "Soft tinted container", "default": "#f2e5d0" },
+      { "type": "color", "id": "color_primary", "label": "Primary brand accent", "default": "#7e4d2d" },
+      { "type": "color", "id": "color_on_primary", "label": "Text on primary accent", "default": "#fffbf0" },
+      { "type": "color", "id": "color_accent", "label": "Secondary highlight", "default": "#cf632a" },
+      { "type": "color", "id": "color_text", "label": "Primary text", "default": "#0e0e0e" },
+      { "type": "color", "id": "color_text_muted", "label": "Secondary / muted text", "default": "#52443b" },
+      { "type": "color", "id": "color_border", "label": "Subtle borders & hairlines", "default": "#d8cbb8" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading / display font",
+        "info": "Try Outfit, Playfair Display, Cormorant Garamond, or Bodoni Moda for luxury cosmetic typography.",
+        "default": "outfit_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "roboto_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Display heading scale",
+        "min": 85,
+        "max": 135,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "label": "Base body text size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+      }
+    ]
   },
   {
     "name": "Brand",
