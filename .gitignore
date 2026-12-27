@@ -6,6 +6,7 @@
 
 # Shopify & Node artifacts
 .shopify/
+dist/
 node_modules/
 *.log
 *.zip

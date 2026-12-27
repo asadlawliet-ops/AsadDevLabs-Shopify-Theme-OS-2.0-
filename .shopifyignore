@@ -1,0 +1,12 @@
+# Exclude portfolio showcase, local preview, and packaging files from Shopify theme uploads
+demo/*
+preview/*
+scripts/*
+dist/*
+index.html
+.nojekyll
+README.md
+LICENSE
+*.zip
+.DS_Store
+Thumbs.db
