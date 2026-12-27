@@ -66,7 +66,7 @@
         "id": "font_heading",
         "label": "Heading / display font",
         "info": "Try Outfit, Playfair Display, Cormorant Garamond, or Bodoni Moda for luxury cosmetic typography.",
-        "default": "outfit_n7"
+        "default": "outfit_n8"
       },
       {
         "type": "font_picker",

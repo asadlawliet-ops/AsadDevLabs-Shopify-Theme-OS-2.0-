@@ -47,6 +47,14 @@
     {%- style -%}
       {%- if heading_font -%}
         {{ heading_font | font_face: font_display: 'swap' }}
+        {%- assign heading_font_heavy = heading_font | font_modify: 'weight', '+200' -%}
+        {%- if heading_font_heavy -%}
+          {{ heading_font_heavy | font_face: font_display: 'swap' }}
+        {%- endif -%}
+        {%- assign heading_font_bolder = heading_font | font_modify: 'weight', 'bolder' -%}
+        {%- if heading_font_bolder -%}
+          {{ heading_font_bolder | font_face: font_display: 'swap' }}
+        {%- endif -%}
       {%- endif -%}
       {%- if body_font -%}
         {{ body_font | font_face: font_display: 'swap' }}
