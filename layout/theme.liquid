@@ -44,6 +44,41 @@
       <link rel="apple-touch-icon" href="{{ 'asad-logo-dark.png' | asset_url }}">
     {%- endif -%}
     {% render 'seo-meta' %}
+    {{ 'asad-m3-tokens.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- liquid
+      assign eff_bg = settings.color_background | default: '#fffbf0'
+      assign eff_surface = settings.color_surface | default: '#ffffff'
+      assign eff_surface_alt = settings.color_surface_alt | default: '#f2e5d0'
+      assign eff_primary = settings.color_primary | default: '#7e4d2d'
+      assign eff_on_primary = settings.color_on_primary | default: '#fffbf0'
+      assign eff_accent = settings.color_accent | default: '#cf632a'
+      assign eff_text = settings.color_text | default: '#0e0e0e'
+      assign eff_muted = settings.color_text_muted | default: '#52443b'
+      assign eff_border = settings.color_border | default: '#d8cbb8'
+
+      assign bg_lc = eff_bg | downcase
+      if surface_mode == 'dark' and bg_lc == '#fffbf0'
+        assign eff_bg = '#0e0e0e'
+        assign eff_surface = '#181715'
+        assign eff_surface_alt = '#22201d'
+        assign eff_primary = '#de9662'
+        assign eff_on_primary = '#0e0e0e'
+        assign eff_text = '#fffbf0'
+        assign eff_muted = '#c8bba8'
+        assign eff_border = '#312d28'
+      elsif active_preset == 'botanical' and surface_mode == 'light' and bg_lc == '#fffbf0'
+        assign eff_bg = '#f6f4ee'
+        assign eff_surface = '#ffffff'
+        assign eff_surface_alt = '#eae5d9'
+        assign eff_primary = '#2a4738'
+        assign eff_on_primary = '#fffbf0'
+        assign eff_accent = '#c48156'
+        assign eff_text = '#161917'
+        assign eff_muted = '#4b554e'
+        assign eff_border = '#d5d0c3'
+      endif
+    -%}
     {%- style -%}
       {%- if heading_font -%}
         {{ heading_font | font_face: font_display: 'swap' }}
@@ -63,28 +98,27 @@
           {{ body_font_bold | font_face: font_display: 'swap' }}
         {%- endif -%}
       {%- endif -%}
-      :root {
-        --c-ivory: {{ settings.color_background | default: '#fffbf0' }};
-        --c-surface: {{ settings.color_background | default: '#fffbf0' }};
-        --c-surface-lowest: {{ settings.color_surface | default: '#ffffff' }};
-        --c-surface-low: {{ settings.color_surface | default: '#f9f4e8' }};
-        --c-bone: {{ settings.color_surface_alt | default: '#f2e5d0' }};
-        --c-brown: {{ settings.color_primary | default: '#7e4d2d' }};
-        --c-on-brown: {{ settings.color_on_primary | default: '#fffbf0' }};
-        --c-orange: {{ settings.color_accent | default: '#cf632a' }};
-        --c-ink: {{ settings.color_text | default: '#0e0e0e' }};
-        --c-mist: {{ settings.color_text_muted | default: '#52443b' }};
-        --c-line: {{ settings.color_border | default: '#d8cbb8' }};
-        --f-display: {% if heading_font %}{{ heading_font.family }}, {{ heading_font.fallback_families }}{% else %}'Outfit', system-ui, sans-serif{% endif %};
-        --f-body: {% if body_font %}{{ body_font.family }}, {{ body_font.fallback_families }}{% else %}'Roboto', system-ui, sans-serif{% endif %};
+      :root,
+      [data-theme="{{ surface_mode }}"] {
+        --c-ivory: {{ eff_bg }};
+        --c-surface: {{ eff_bg }};
+        --c-surface-lowest: {{ eff_surface }};
+        --c-surface-low: {{ eff_surface }};
+        --c-bone: {{ eff_surface_alt }};
+        --c-brown: {{ eff_primary }};
+        --c-on-brown: {{ eff_on_primary }};
+        --c-orange: {{ eff_accent }};
+        --c-ink: {{ eff_text }};
+        --c-mist: {{ eff_muted }};
+        --c-line: {{ eff_border }};
+        --f-display: {% if heading_font %}'{{ heading_font.family }}', {{ heading_font.fallback_families }}{% else %}'Outfit', system-ui, sans-serif{% endif %};
+        --f-body: {% if body_font %}'{{ body_font.family }}', {{ body_font.fallback_families }}{% else %}'Roboto', system-ui, sans-serif{% endif %};
         --heading-scale: {{ heading_scale }};
         --body-size: {{ settings.body_size | default: 15 }}px;
         --radius-xl: {{ card_radius }}px;
         --radius-card: {{ card_radius }}px {{ card_radius }}px {{ card_radius }}px 8px;
       }
     {%- endstyle -%}
-    {{ 'asad-m3-tokens.css' | asset_url | stylesheet_tag: preload: true }}
-    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>

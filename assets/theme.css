@@ -1123,6 +1123,7 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
   transform: scale(1.04);
   animation: heroZoom 1.8s var(--ease) forwards;
 }
+/* Left-side cream gradient ONLY on the Editorial Skincare woman hero — zero gradient on Obsidian & Botanical studio photography */
 .hero__media::after {
   content: "";
   position: absolute;
@@ -1130,6 +1131,30 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
   background:
     linear-gradient(90deg, rgba(255, 251, 240, 0.95) 0%, rgba(255, 251, 240, 0.78) 38%, rgba(255, 251, 240, 0.14) 64%, rgba(255, 251, 240, 0) 100%),
     linear-gradient(0deg, rgba(255, 251, 240, 0.86) 0%, rgba(255, 251, 240, 0) 24%);
+}
+.preset-obsidian .hero__media::after,
+.preset-botanical .hero__media::after {
+  display: none;
+}
+.preset-obsidian .hero {
+  --c-ink: #fffbf0;
+  --c-mist: #e5d8c5;
+  --c-brown: #de9662;
+  --c-on-brown: #0e0e0e;
+  --c-line: rgba(255, 251, 240, 0.18);
+}
+.preset-botanical .hero {
+  --c-ink: #161917;
+  --c-mist: #424b45;
+  --c-brown: #2a4738;
+  --c-on-brown: #fffbf0;
+  --c-line: rgba(22, 25, 23, 0.14);
+}
+[data-theme="dark"].preset-editorial .hero__media::after,
+[data-theme="dark"] .preset-editorial .hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(14, 14, 14, 0.92) 0%, rgba(14, 14, 14, 0.68) 40%, rgba(14, 14, 14, 0.12) 68%, rgba(14, 14, 14, 0) 100%),
+    linear-gradient(0deg, rgba(14, 14, 14, 0.85) 0%, rgba(14, 14, 14, 0) 26%);
 }
 @keyframes heroZoom { to { transform: scale(1); } }
 
@@ -1902,6 +1927,8 @@ svg.i--m3 { width: 20px; height: 20px; fill: currentColor; stroke: none; flex: n
   .hero { height: auto; min-height: 100svh; max-height: none; }
   .hero__media img { object-position: 64% 28%; }
   .hero__media::after { background: linear-gradient(0deg, rgba(255, 251, 240, 0.96) 0%, rgba(255, 251, 240, 0.84) 44%, rgba(255, 251, 240, 0.1) 76%); }
+  .preset-obsidian .hero__media::after,
+  .preset-botanical .hero__media::after { display: none; }
   .hero__card { display: none; }
   .ritual__grid { grid-template-columns: 1fr; }
   .ritual__sticky { display: none; }
