@@ -1,6 +1,6 @@
 {% doc %}
-Renders the brand logo: the uploaded theme logo, or the AsadDevLabs monogram with wordmark as fallback.
-@param {string} [variant] - Use 'light' for the footer
+Renders the brand logo: uploaded merchant logo, or the official AsadDevLabs monogram with Outfit wordmark.
+@param {string} [variant] - Use 'light' for dark obsidian surfaces such as the footer
 @example
 {% render 'logo' %}
 {% enddoc %}
@@ -9,14 +9,18 @@ Renders the brand logo: the uploaded theme logo, or the AsadDevLabs monogram wit
   if brand_name == blank or brand_name == 'My Store'
     assign brand_name = 'AsadDevLabs'
   endif
+  assign monogram_asset = 'asad-logo-dark.png'
+  if variant == 'light'
+    assign monogram_asset = 'asad-logo-light.png'
+  endif
 -%}
 {%- if settings.logo and variant != 'light' -%}
-  {{ settings.logo | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, style: 'height:auto;max-height:none', loading: 'eager' }}
+  {{ settings.logo | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, class: 'logo__custom', style: 'height:auto;max-height:none', loading: 'eager' }}
 {%- elsif settings.logo_light and variant == 'light' -%}
-  {{ settings.logo_light | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, style: 'height:auto;max-height:none', loading: 'lazy' }}
+  {{ settings.logo_light | image_url: width: 400 | image_tag: alt: brand_name, width: settings.logo_width, height: null, class: 'logo__custom', style: 'height:auto;max-height:none', loading: 'lazy' }}
 {%- else -%}
   <span class="logo">
-    <svg class="logo__mark" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <img class="logo__img" src="{{ monogram_asset | asset_url }}" alt="" width="34" height="34"{% if variant == 'light' %} loading="lazy"{% else %} loading="eager"{% endif %}>
     <span class="logo__word">{{ brand_name | upcase }}</span>
   </span>
 {%- endif -%}

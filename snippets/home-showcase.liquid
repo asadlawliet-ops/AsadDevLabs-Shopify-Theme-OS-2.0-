@@ -27,7 +27,7 @@ Renders the full editorial homepage showcase when a store has zero products yet.
       <span class="scroll-cue">Scroll</span>
       <a href="#product" data-switch-view="product" class="hero__card">
         <img src="{{ 'adl-wrap.jpg' | asset_url }}" alt="" width="64" height="64">
-        <div><small>No. 01 — Bestseller</small><span>Contour Lift Wrap</span></div>
+        <div><small>01 // Bestseller</small><span>Contour Lift Wrap</span></div>
         <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </div>
@@ -42,12 +42,18 @@ Renders the full editorial homepage showcase when a store has zero products yet.
 </div>
 
 <section class="section manifesto" id="philosophy">
+  <svg class="bauhaus-mark" style="left:-48px;top:50%;transform:translateY(-50%);width:320px;height:320px;" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+    <path d="M0 320A260 260 0 0 0 260 60H0Z" fill="#7e4d2d"/>
+    <rect x="128" y="0" width="10" height="320" fill="#0e0e0e"/>
+    <circle cx="133" cy="186" r="40" fill="#cf632a"/>
+  </svg>
   <div class="wrap">
-    <span class="eyebrow eyebrow--plain reveal">Our Philosophy</span>
-    <p class="manifesto__text reveal" style="--d:.1s">We believe <em>radiance</em> should never feel forced <span class="pill-img"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span> — it is gently shaped through rituals <span class="pill-img"><img src="{{ 'adl-texture.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span> that bring you back to feeling <em>unmistakably you.</em></p>
-    <span class="manifesto__sign reveal" style="--d:.2s">— Crafted by AsadDevLabs</span>
+    <span class="eyebrow eyebrow--plain reveal">01 // Our Philosophy</span>
+    <p class="manifesto__text reveal" style="--d:.1s">We believe <em>radiance</em> should never feel forced <span class="pill-img"><img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span>, gently shaped through rituals <span class="pill-img"><img src="{{ 'adl-texture.jpg' | asset_url }}" alt="" width="120" height="58" loading="lazy"></span> that bring you back to feeling <em>unmistakably you.</em></p>
+    <span class="manifesto__sign reveal" style="--d:.2s">Crafted by AsadDevLabs</span>
   </div>
 </section>
+<div class="asad-four-tone-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <section class="section section--flush" id="collection">
   <div class="wrap">
@@ -97,6 +103,12 @@ Renders the full editorial homepage showcase when a store has zero products yet.
 </section>
 
 <section class="section ritual" id="ritual">
+  <svg class="bauhaus-mark bauhaus-mark--dark" style="right:-60px;top:36px;width:420px;height:420px;" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+    <circle cx="290" cy="140" r="120" fill="#de9662"/>
+    <rect x="60" y="136" width="360" height="10" fill="#fffbf0"/>
+    <path d="M290 260A120 120 0 0 1 170 140H290Z" fill="#7e4d2d"/>
+    <rect x="284" y="0" width="12" height="420" fill="#cf632a"/>
+  </svg>
   <div class="wrap ritual__grid">
     <div class="ritual__sticky">
       <img src="{{ 'adl-ritual.jpg' | asset_url }}" alt="Sculpting tool along the jawline" class="is-active" width="900" height="1200" loading="lazy">
@@ -106,9 +118,9 @@ Renders the full editorial homepage showcase when a store has zero products yet.
     </div>
     <div>
       <div class="ritual__intro reveal">
-        <span class="eyebrow" style="color:var(--c-gold-soft)">The AsadDevLabs Ritual</span>
-        <h2 class="h2" style="margin-top:22px">Three steps.<br><em>Ten minutes.</em></h2>
-        <p class="lede">A routine that never feels like a chore — just a quiet pause tailored around drainage, nourishment, and gentle lift.</p>
+        <span class="eyebrow">The AsadDevLabs Ritual</span>
+        <h2 class="h2" style="margin-top:16px">Three steps.<br><em>Ten minutes.</em></h2>
+        <p class="lede">A routine that never feels like a chore, just a quiet pause tailored around drainage, nourishment, and gentle lift.</p>
       </div>
       <div class="step is-active" style="--step-img:url({{ 'adl-ritual.jpg' | asset_url }})">
         <div class="step__num">01</div>
@@ -174,7 +186,7 @@ Renders the full editorial homepage showcase when a store has zero products yet.
   <div class="spotlight__content">
     <span class="eyebrow reveal">Digital · Instant Access</span>
     <h2 class="h2 reveal" style="--d:.08s">The AsadDevLabs <em>Ritual.</em></h2>
-    <p class="lede reveal" style="--d:.14s">A 30-day blueprint guiding you step by step toward calmer skin and cleaner jawline definition — built for busy mornings and slow evenings.</p>
+    <p class="lede reveal" style="--d:.14s">A 30-day blueprint guiding you step by step toward calmer skin and cleaner jawline definition, built for busy mornings and slow evenings.</p>
     <ul class="checks reveal" style="--d:.2s">
       <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>30-day calendar with simple daily prompts</li>
       <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The LiftFlow™ technique for optimal wrap fit</li>
@@ -182,28 +194,38 @@ Renders the full editorial homepage showcase when a store has zero products yet.
     </ul>
     <div class="spotlight__buy reveal" style="--d:.26s">
       <span class="spotlight__price">$19.99<s>$29.99</s></span>
-      <button type="button" class="btn" data-quick-add data-id="ebook" data-title="The AsadDevLabs Ritual — Digital Guide" data-price="1999" data-image="{{ 'adl-ebook.jpg' | asset_url }}">Get the guide <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="btn" data-quick-add data-id="ebook" data-title="The AsadDevLabs Ritual Digital Guide" data-price="1999" data-image="{{ 'adl-ebook.jpg' | asset_url }}">Get the guide <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </section>
 
 <section class="section guarantee">
+  <svg class="bauhaus-mark" style="right:-54px;bottom:-54px;width:340px;height:340px;" viewBox="0 0 340 340" fill="none" aria-hidden="true">
+    <path d="M340 340H40A300 300 0 0 1 340 40Z" fill="#de9662"/>
+    <circle cx="190" cy="190" r="88" stroke="#0e0e0e" stroke-width="10"/>
+    <rect x="0" y="240" width="340" height="8" fill="#7e4d2d"/>
+  </svg>
   <div class="wrap">
     <div class="guarantee__seal reveal">
       <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="ring-showcase" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text textLength="800" lengthAdjust="spacing"><textPath href="#ring-showcase">Love your results or your money back · 30-day guarantee ·</textPath></text></svg>
       <div class="guarantee__core"><b>30</b><span>Days</span></div>
     </div>
-    <h2 class="h2 reveal">Your results — <em>or your money back.</em></h2>
-    <p class="lede reveal">Experience the AsadDevLabs ritual at your own pace for 30 days. If you are not delighted, send us a note for a full refund — no questions asked.</p>
+    <h2 class="h2 reveal">Your results, <em>or your money back.</em></h2>
+    <p class="lede reveal">Experience the AsadDevLabs ritual at your own pace for 30 days. If you are not delighted, send us a note for a full refund with no questions asked.</p>
     <a href="#product" data-switch-view="product" class="btn btn--ghost reveal">Try risk-free <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
 <section class="section news">
+  <svg class="bauhaus-mark" style="right:4%;top:-20px;width:280px;height:280px;" viewBox="0 0 280 280" fill="none" aria-hidden="true">
+    <rect x="130" y="0" width="150" height="150" fill="#7e4d2d"/>
+    <circle cx="130" cy="150" r="90" fill="#cf632a"/>
+    <rect x="0" y="144" width="280" height="8" fill="#0e0e0e"/>
+  </svg>
   <div class="wrap news__grid">
-    <div class="reveal"><span class="eyebrow">The AsadDevLabs Circle</span><h2 class="h2" style="margin-top:22px">10% off your <br><em>first order.</em></h2></div>
+    <div class="reveal"><span class="eyebrow">The AsadDevLabs Circle</span><h2 class="h2" style="margin-top:16px">10% off your <br><em>first order.</em></h2></div>
     <div class="reveal" style="--d:.1s">
-      <p class="lede" style="margin:0 0 28px">Ritual notes, seasonal guides, and early access — sent once a month, never noisy.</p>
+      <p class="lede" style="margin:0 0 24px">Ritual notes, seasonal guides, and early access. Sent once a month, never noisy.</p>
       <form class="news__form" data-demo-form data-success="Welcome to the AsadDevLabs Circle.">
         <label class="visually-hidden" for="nl-email-showcase">{{ 'newsletter.label' | t }}</label>
         <input id="nl-email-showcase" type="email" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">

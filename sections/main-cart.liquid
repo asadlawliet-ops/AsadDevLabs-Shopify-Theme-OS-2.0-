@@ -1,33 +1,43 @@
 <section class="section">
   <div class="wrap" style="max-width:960px;">
-    <h1 class="h2 reveal" style="margin-bottom:36px;">{{ 'cart.title' | t }}</h1>
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="eyebrow">01 // Checkout Summary</span>
+        <h1 class="h2">{{ 'cart.title' | t }}</h1>
+      </div>
+    </div>
     {%- if cart.item_count > 0 -%}
-      <form action="{{ routes.cart_url }}" method="post" class="reveal">
-        <div style="display:grid;gap:24px;border-top:1px solid var(--c-line);padding-top:24px;">
+      <form action="{{ routes.cart_url }}" method="post" class="reveal" style="background:var(--c-surface-lowest);border:1px solid var(--c-line);border-radius:var(--radius-card);padding:clamp(20px,3vw,32px);">
+        <div style="display:grid;gap:8px;">
           {%- for item in cart.items -%}
-            <div class="cart-line" style="grid-template-columns:100px 1fr auto;gap:24px;">
-              {%- if item.image -%}
-                {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy' }}
-              {%- endif -%}
-              <div>
-                <a href="{{ item.url }}" class="cart-line__title" style="font-size:24px;">{{ item.product.title }}</a>
+            <div class="cart-line" style="grid-template-columns:88px 1fr auto;gap:20px;">
+              <div class="cart-line__media" style="width:88px;">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.product.title }}
+                {%- endif -%}
+              </div>
+              <div class="cart-line__info">
+                <a href="{{ item.url }}" class="cart-line__title" style="font-size:19px;">{{ item.product.title }}</a>
                 {%- unless item.product.has_only_default_variant -%}
                   <div class="cart-line__meta">{{ item.variant.title }}</div>
                 {%- endunless -%}
-                <div style="margin-top:12px;">{{ 'product.quantity' | t }}: {{ item.quantity }}</div>
+                <div class="cart-line__meta" style="margin-top:8px;">{{ 'product.quantity' | t }}: {{ item.quantity }}</div>
               </div>
-              <div class="price" style="font-size:18px;">{{ item.final_line_price | money }}</div>
+              <div class="cart-line__price" style="font-size:16px;">{{ item.final_line_price | money }}</div>
             </div>
           {%- endfor -%}
         </div>
-        <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--c-line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
-          <div style="font-size:18px;"><b>{{ 'cart.subtotal' | t }}:</b> {{ cart.total_price | money }}</div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--c-line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+          <div>
+            <div style="font-size:17px;font-weight:700;">{{ 'cart.subtotal' | t }}: <span style="font-family:var(--f-mono);margin-left:8px;">{{ cart.total_price | money }}</span></div>
+            <p class="cart-drawer__note" style="margin:4px 0 0;">{{ 'cart.note' | t }}</p>
+          </div>
           <button type="submit" name="checkout" class="btn">{{ 'cart.checkout' | t }} <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></button>
         </div>
       </form>
     {%- else -%}
-      <div class="reveal" style="text-align:center;padding:60px 0;">
-        <p class="lede" style="margin:0 auto 28px;">{{ 'cart.empty' | t }}</p>
+      <div class="reveal" style="text-align:center;padding:56px 24px;background:var(--c-surface-lowest);border:1px solid var(--c-line);border-radius:var(--radius-card);">
+        <p class="lede" style="margin:0 auto 24px;">{{ 'cart.empty' | t }}</p>
         <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'general.view_all' | t }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     {%- endif -%}

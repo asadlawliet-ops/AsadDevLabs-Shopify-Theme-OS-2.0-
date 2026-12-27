@@ -1,4 +1,10 @@
 <section class="section ritual" id="ritual">
+  <svg class="bauhaus-mark bauhaus-mark--dark" style="right:-60px;top:36px;width:420px;height:420px;" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+    <circle cx="290" cy="140" r="120" fill="#de9662"/>
+    <rect x="60" y="136" width="360" height="10" fill="#fffbf0"/>
+    <path d="M290 260A120 120 0 0 1 170 140H290Z" fill="#7e4d2d"/>
+    <rect x="284" y="0" width="12" height="420" fill="#cf632a"/>
+  </svg>
   <div class="wrap ritual__grid">
     <div class="ritual__sticky">
       {%- for block in section.blocks -%}
@@ -18,8 +24,8 @@
     </div>
     <div>
       <div class="ritual__intro reveal">
-        <span class="eyebrow" style="color:var(--c-gold-soft)">{{ section.settings.eyebrow }}</span>
-        <h2 class="h2" style="margin-top:22px">{{ section.settings.heading }}</h2>
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="h2" style="margin-top:16px">{{ section.settings.heading }}</h2>
         <p class="lede">{{ section.settings.text }}</p>
       </div>
       {%- for block in section.blocks -%}
@@ -74,7 +80,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The AsadDevLabs Ritual" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three steps.<br><em>Ten minutes.</em>" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "A routine that never feels like a chore — just a quiet pause tailored around drainage, nourishment, and gentle lift." }
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A routine that never feels like a chore, just a quiet pause tailored around drainage, nourishment, and gentle lift." }
   ],
   "blocks": [
     {

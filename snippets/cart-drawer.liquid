@@ -1,26 +1,40 @@
 {% doc %}
-Renders the slide-out cart drawer, mobile navigation scrim and checkout link.
+Renders the unified Material 3 Light Ajax Cart Drawer side sheet with live shipping progress, quantity steppers, and checkout form.
 @example
 {% render 'cart-drawer' %}
 {% enddoc %}
 <div class="drawer-scrim"></div>
 <aside
   class="cart-drawer"
+  role="dialog"
+  aria-modal="true"
   aria-label="{{ 'cart.title' | t }}"
   data-free-shipping="{{ settings.free_shipping_threshold | times: 100 }}"
   data-empty="{{ 'cart.empty' | t }}"
 >
   <div class="cart-drawer__head">
-    <h2 class="cart-drawer__title">{{ 'cart.title' | t }}</h2>
-    <button type="button" data-close aria-label="{{ 'general.close' | t }}"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="cart-drawer__title">
+      {{ 'cart.title' | t }} <span class="cart-drawer__count" data-cart-drawer-count>({{ cart.item_count }})</span>
+    </h2>
+    <button type="button" class="cart-drawer__close" data-close aria-label="{{ 'general.close' | t }}">
+      <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
   </div>
-  <div class="cart-drawer__ship"><span data-ship-msg></span><div class="cart-drawer__bar"><span></span></div></div>
+  <div class="cart-drawer__ship">
+    <span class="cart-drawer__ship-msg" data-ship-msg></span>
+    <div class="cart-drawer__bar"><span></span></div>
+  </div>
   <div class="cart-drawer__body"></div>
   <div class="cart-drawer__foot">
-    <div class="cart-drawer__total"><span>{{ 'cart.subtotal' | t }}</span><span data-cart-total>{{ cart.total_price | money }}</span></div>
-    <form action="{{ routes.cart_url }}" method="post">
-      <button type="submit" name="checkout" class="btn btn--block">{{ 'cart.checkout' | t }} <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></button>
-    </form>
+    <div class="cart-drawer__total">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span data-cart-total>{{ cart.total_price | money }}</span>
+    </div>
     <p class="cart-drawer__note">{{ 'cart.note' | t }}</p>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn--block">
+        {{ 'cart.checkout' | t }} <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+      </button>
+    </form>
   </div>
 </aside>

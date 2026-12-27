@@ -24,11 +24,11 @@
     "continue_shopping": "Go to homepage"
   },
   "cart": {
-    "title": "Your bag",
-    "empty": "Your bag is currently empty.",
+    "title": "Your cart",
+    "empty": "Your cart is currently empty.",
     "subtotal": "Subtotal",
     "checkout": "Checkout",
-    "note": "Taxes included · Shipping calculated at checkout"
+    "note": "Shipping and taxes calculated at checkout."
   },
   "product": {
     "breadcrumbs": "Breadcrumbs",

@@ -13,11 +13,11 @@
   endif
 -%}
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}" data-theme="light" data-asad-theme="light" class="asad-m3-app">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f2eb">
+    <meta name="theme-color" content="#fffbf0">
     <link rel="canonical" href="{{ canonical_url }}">
     <title>
       {{- clean_title -}}
@@ -34,7 +34,8 @@
     {% render 'seo-meta' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    {{ 'asad-m3-tokens.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     {{ content_for_header }}
@@ -69,9 +70,9 @@
     {% section 'footer' %}
     {% render 'cart-drawer' %}
     {%- if is_empty_store and settings.enable_demo_switcher != false -%}
-      <div class="view-switcher" role="navigation" aria-label="Switch view">
-        <button type="button" class="view-switcher__btn is-active" data-switch-view="home">Home</button>
-        <button type="button" class="view-switcher__btn" data-switch-view="product">Product</button>
+      <div class="view-switcher" role="radiogroup" aria-label="Switch storefront view">
+        <button type="button" role="radio" aria-checked="true" class="view-switcher__btn is-active" data-switch-view="home">Home</button>
+        <button type="button" role="radio" aria-checked="false" class="view-switcher__btn" data-switch-view="product">Product</button>
       </div>
     {%- endif -%}
     <div class="toast" role="status"></div>

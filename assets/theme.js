@@ -11,8 +11,8 @@
     let last = 0;
     const onScroll = () => {
       const y = window.scrollY;
-      top.classList.toggle('is-scrolled', y > 30);
-      top.classList.toggle('is-hidden', y > 320 && y > last);
+      top.classList.toggle('is-scrolled', y > 24);
+      top.classList.toggle('is-hidden', y > 280 && y > last);
       last = y;
     };
     onScroll();
@@ -23,7 +23,7 @@
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
   $$('.reveal, .reveal-img').forEach((el) => io.observe(el));
 
   const scrim = $('.drawer-scrim');
@@ -60,80 +60,203 @@
         stepImgs.forEach((img, k) => img.classList.toggle('is-active', k === i));
         if (counter) counter.textContent = `0${i + 1} / 0${steps.length}`;
       });
-    }, { rootMargin: '-45% 0px -45% 0px' });
+    }, { rootMargin: '-40% 0px -40% 0px' });
     steps.forEach((s) => sio.observe(s));
   });
 
   $$('[data-rail]').forEach((wrap) => {
     const rail = $('.rail', wrap);
-    const step = () => (rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 24 : 300);
+    const step = () => (rail && rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 20 : 300);
     $$('[data-rail-prev]', wrap).forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' })));
     $$('[data-rail-next]', wrap).forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' })));
   });
 
+  const toastEl = $('.toast');
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => toastEl.classList.remove('is-on'), 3000);
+  };
+
+  /* Unified Material 3 Ajax Cart Drawer Controller (Shopify /cart/change.js + Offline Demo) */
   const drawer = $('.cart-drawer');
   const localCart = { items: [], item_count: 0, total_price: 0 };
-  const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  const syncLocalTotals = () => {
+    localCart.items = localCart.items.filter((i) => i.quantity > 0);
+    localCart.items.forEach((i) => { i.final_line_price = i.unit_price * i.quantity; });
+    localCart.item_count = localCart.items.reduce((a, i) => a + i.quantity, 0);
+    localCart.total_price = localCart.items.reduce((a, i) => a + i.final_line_price, 0);
+  };
+
+  const changeCartQty = async (key, quantity, lineEl) => {
+    if (lineEl) lineEl.classList.add('is-busy');
+    if (isShopify) {
+      try {
+        const r = await fetch(`${(window.Shopify.routes && window.Shopify.routes.root) || '/'}cart/change.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: key, quantity: Math.max(0, quantity) })
+        });
+        if (!r.ok) {
+          toast((await r.json()).description || 'Could not update cart');
+          if (lineEl) lineEl.classList.remove('is-busy');
+          return;
+        }
+        renderCart(await r.json());
+      } catch {
+        toast('Connection error. Please try again.');
+        if (lineEl) lineEl.classList.remove('is-busy');
+      }
+      return;
+    }
+    const found = localCart.items.find((i) => i.key === key);
+    if (found) found.quantity = Math.max(0, quantity);
+    syncLocalTotals();
+    renderCart(localCart);
+  };
+
   const renderCart = (cart) => {
     if (!drawer) return;
     const body = $('.cart-drawer__body', drawer);
+    const shipBox = $('.cart-drawer__ship', drawer);
+    const foot = $('.cart-drawer__foot', drawer);
     const threshold = Number(drawer.dataset.freeShipping || 4900);
     const left = Math.max(threshold - cart.total_price, 0);
-    $('[data-cart-total]', drawer).textContent = money(cart.total_price);
-    $$('[data-cart-count]').forEach((n) => { n.textContent = cart.item_count; n.hidden = cart.item_count === 0; });
-    const ship = $('[data-ship-msg]', drawer);
-    if (ship) {
-      ship.textContent = '';
-      if (left > 0) {
-        ship.append('Only ');
-        const b = document.createElement('b');
-        b.textContent = money(left);
-        ship.append(b, ' away from free shipping');
-      } else {
-        const b = document.createElement('b');
-        b.textContent = 'Complimentary!';
-        ship.append(b, ' Free shipping unlocked.');
+    const unlocked = cart.item_count > 0 && left === 0;
+
+    const totalEl = $('[data-cart-total]', drawer);
+    if (totalEl) totalEl.textContent = money(cart.total_price);
+
+    const drawerCountEl = $('[data-cart-drawer-count]', drawer);
+    if (drawerCountEl) drawerCountEl.textContent = `(${cart.item_count})`;
+
+    $$('[data-cart-count]').forEach((n) => {
+      n.textContent = cart.item_count;
+      n.hidden = cart.item_count === 0;
+    });
+
+    if (shipBox) {
+      shipBox.hidden = cart.item_count === 0;
+      shipBox.classList.toggle('is-unlocked', unlocked);
+      const ship = $('[data-ship-msg]', shipBox);
+      if (ship) {
+        ship.className = `cart-drawer__ship-msg${unlocked ? ' is-unlocked' : ''}`;
+        ship.textContent = '';
+        if (left > 0) {
+          ship.append('You are ');
+          const b = document.createElement('b');
+          b.textContent = money(left);
+          ship.append(b, ' away from free shipping.');
+        } else {
+          ship.textContent = "You've unlocked free shipping!";
+        }
       }
+      const bar = $('.cart-drawer__bar span', shipBox);
+      if (bar) bar.style.setProperty('--p', `${Math.min(100, (cart.total_price / threshold) * 100)}%`);
     }
-    const bar = $('.cart-drawer__bar span', drawer);
-    if (bar) bar.style.setProperty('--p', `${Math.min(100, (cart.total_price / threshold) * 100)}%`);
+
+    if (foot) foot.hidden = cart.item_count === 0;
+
     body.textContent = '';
     if (!cart.items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'cart-drawer__empty';
       const p = document.createElement('p');
-      p.className = 'cart-drawer__empty';
-      p.textContent = drawer.dataset.empty || 'Your bag is currently empty.';
-      body.append(p);
+      p.textContent = drawer.dataset.empty || 'Your cart is currently empty.';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn--ghost';
+      btn.textContent = 'Continue shopping';
+      btn.addEventListener('click', closeAll);
+      empty.append(p, btn);
+      body.append(empty);
       return;
     }
+
     cart.items.forEach((it) => {
       const line = document.createElement('div');
       line.className = 'cart-line';
+
+      const media = document.createElement('div');
+      media.className = 'cart-line__media';
       const img = document.createElement('img');
       img.src = it.image || '';
-      img.alt = '';
-      img.width = 88;
-      img.height = 110;
+      img.alt = it.product_title || '';
+      img.width = 74;
+      img.height = 92;
       img.loading = 'lazy';
+      media.append(img);
+
       const info = document.createElement('div');
+      info.className = 'cart-line__info';
+
       const title = document.createElement('div');
       title.className = 'cart-line__title';
       title.textContent = it.product_title;
-      const meta = document.createElement('div');
-      meta.className = 'cart-line__meta';
-      meta.textContent = `${it.variant_title && it.variant_title !== 'Default Title' ? escapeHtml(it.variant_title) + ' · ' : ''}Qty ${it.quantity}`;
-      info.append(title, meta);
+      info.append(title);
+
+      if (it.variant_title && it.variant_title !== 'Default Title') {
+        const meta = document.createElement('div');
+        meta.className = 'cart-line__meta';
+        meta.textContent = it.variant_title;
+        info.append(meta);
+      }
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-line__controls';
+
+      const qtyWrap = document.createElement('div');
+      qtyWrap.className = 'adl-qty';
+
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.className = 'adl-qty__btn';
+      minus.dataset.qtyDelta = '-1';
+      minus.setAttribute('aria-label', 'Decrease quantity');
+      minus.textContent = '−';
+      minus.addEventListener('click', () => changeCartQty(it.key, it.quantity - 1, line));
+
+      const val = document.createElement('span');
+      val.className = 'adl-qty__val';
+      val.textContent = String(it.quantity);
+
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'adl-qty__btn';
+      plus.dataset.qtyDelta = '1';
+      plus.setAttribute('aria-label', 'Increase quantity');
+      plus.textContent = '+';
+      plus.addEventListener('click', () => changeCartQty(it.key, it.quantity + 1, line));
+
+      qtyWrap.append(minus, val, plus);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-line__remove';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => changeCartQty(it.key, 0, line));
+
+      controls.append(qtyWrap, remove);
+      info.append(controls);
+
       const price = document.createElement('div');
-      price.className = 'price';
+      price.className = 'cart-line__price';
       price.textContent = money(it.final_line_price);
-      line.append(img, info, price);
+
+      line.append(media, info, price);
       body.append(line);
     });
   };
+
   const refreshCart = async () => {
     if (!isShopify) return renderCart(localCart);
     const r = await fetch(`${(window.Shopify.routes && window.Shopify.routes.root) || '/'}cart.js`);
     renderCart(await r.json());
   };
+
   const addToCart = async ({ id, quantity = 1, title, variant, price, image }) => {
     if (isShopify && /^\d+$/.test(String(id))) {
       const r = await fetch(`${(window.Shopify.routes && window.Shopify.routes.root) || '/'}cart/add.js`, {
@@ -144,12 +267,22 @@
       if (!r.ok) { toast((await r.json()).description || 'Error adding item'); return; }
       await refreshCart();
     } else {
-      const key = `${id}`;
+      const key = `${id}:${variant || 'default'}`;
       const found = localCart.items.find((i) => i.key === key);
-      if (found) { found.quantity += quantity; found.final_line_price = found.quantity * price; }
-      else localCart.items.push({ key, product_title: title, variant_title: variant, quantity, final_line_price: price * quantity, image });
-      localCart.item_count = localCart.items.reduce((a, i) => a + i.quantity, 0);
-      localCart.total_price = localCart.items.reduce((a, i) => a + i.final_line_price, 0);
+      if (found) {
+        found.quantity += quantity;
+      } else {
+        localCart.items.push({
+          key,
+          product_title: title,
+          variant_title: variant,
+          quantity,
+          unit_price: price,
+          final_line_price: price * quantity,
+          image
+        });
+      }
+      syncLocalTotals();
       renderCart(localCart);
     }
     if (drawer) open(drawer);
@@ -161,15 +294,6 @@
     const d = b.dataset;
     addToCart({ id: d.id, quantity: 1, title: d.title, variant: d.variant || '', price: Number(d.price), image: d.image });
   }));
-
-  const toastEl = $('.toast');
-  const toast = (msg) => {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-on');
-    clearTimeout(toast.t);
-    toast.t = setTimeout(() => toastEl.classList.remove('is-on'), 3200);
-  };
 
   $$('[data-product-form]').forEach((pform) => {
     const scope = pform.closest('[data-view-panel]') || document;
@@ -252,7 +376,11 @@
     homePanel.hidden = isProd;
     prodPanel.hidden = !isProd;
     if (top) top.classList.toggle('is-solid', isProd);
-    switchBtns.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.switchView === view));
+    switchBtns.forEach((btn) => {
+      const active = btn.dataset.switchView === view;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
     const activePanel = isProd ? prodPanel : homePanel;
     $$('.reveal, .reveal-img', activePanel).forEach((el) => { el.classList.add('is-in'); io.observe(el); });
     if (hashTarget && !isProd) {
@@ -261,56 +389,53 @@
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  if (homePanel && prodPanel) {
-    const startProd = document.body.classList.contains('tpl-product')
-      || location.pathname.includes('/products/')
-      || location.search.includes('view=product')
-      || location.hash === '#product';
-    setView(startProd ? 'product' : 'home');
-
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-switch-view]');
-      if (!trigger) return;
+  $$('[data-switch-view]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (!homePanel || !prodPanel) return;
       e.preventDefault();
-      const targetView = trigger.dataset.switchView;
-      const href = trigger.getAttribute('href') || '';
-      const hash = href.startsWith('#') && href !== '#home' && href !== '#product' ? href : '';
-      setView(targetView, hash);
+      const href = el.getAttribute('href') || '';
+      const hash = href.startsWith('#') && href !== '#product' && href !== '#home' ? href : '';
+      setView(el.dataset.switchView, hash);
     });
-  }
-
-  $$('[data-eta]').forEach((el) => {
-    const cutoff = Number(el.dataset.cutoff || 14);
-    const days = Number(el.dataset.days || 2);
-    const tick = () => {
-      const now = new Date();
-      const end = new Date(now); end.setHours(cutoff, 0, 0, 0);
-      const ship = new Date(now);
-      if (now >= end || [0, 6].includes(now.getDay())) { end.setDate(end.getDate() + 1); ship.setDate(ship.getDate() + 1); }
-      while ([0, 6].includes(end.getDay())) { end.setDate(end.getDate() + 1); ship.setDate(ship.getDate() + 1); }
-      let added = 0;
-      while (added < days) { ship.setDate(ship.getDate() + 1); if (![0, 6].includes(ship.getDay())) added++; }
-      const diff = Math.max(0, end - now);
-      const h = Math.floor(diff / 3.6e6);
-      const m = Math.floor((diff % 3.6e6) / 6e4);
-      $('[data-eta-time]', el).textContent = `${h}h ${m}m`;
-      $('[data-eta-date]', el).textContent = ship.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' });
-    };
-    tick();
-    setInterval(tick, 30000);
   });
 
-  $$('.gallery').forEach((g) => {
-    const c = $('.gallery__count', g.parentElement);
-    if (!c) return;
-    const n = g.children.length;
-    g.addEventListener('scroll', () => { c.textContent = `${Math.round(g.scrollLeft / g.clientWidth) + 1} / ${n}`; }, { passive: true });
+  $$('[data-eta]').forEach((eta) => {
+    const cutoff = Number(eta.dataset.cutoff || 14);
+    const days = Number(eta.dataset.days || 2);
+    const timeEl = $('[data-eta-time]', eta);
+    const dateEl = $('[data-eta-date]', eta);
+    const now = new Date();
+    const target = new Date(now);
+    target.setHours(cutoff, 0, 0, 0);
+    if (now >= target) target.setDate(target.getDate() + 1);
+    const diff = Math.max(0, Math.floor((target - now) / 60000));
+    const h = Math.floor(diff / 60);
+    const m = diff % 60;
+    if (timeEl) timeEl.textContent = `${h}h ${m}m`;
+    const arrive = new Date(target);
+    let added = 0;
+    while (added < days) {
+      arrive.setDate(arrive.getDate() + 1);
+      if (arrive.getDay() !== 0 && arrive.getDay() !== 6) added++;
+    }
+    if (dateEl) dateEl.textContent = new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(arrive);
   });
 
-  $$('[data-demo-form]').forEach((f) => f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    toast(f.dataset.success || 'Thank you!');
-    f.reset();
-  }));
+  $$('.gallery').forEach((gal) => {
+    const count = gal.parentElement && $('.gallery__count', gal.parentElement);
+    if (!count) return;
+    const total = gal.children.length;
+    gal.addEventListener('scroll', () => {
+      const i = Math.min(total, Math.max(1, Math.round(gal.scrollLeft / gal.clientWidth) + 1));
+      count.textContent = `${i} / ${total}`;
+    }, { passive: true });
+  });
+
+  $$('[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.reset();
+      toast(form.dataset.success || 'Subscribed.');
+    });
+  });
 })();

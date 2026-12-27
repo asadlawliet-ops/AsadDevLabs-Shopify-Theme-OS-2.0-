@@ -1,4 +1,9 @@
 <section class="section manifesto" id="philosophy">
+  <svg class="bauhaus-mark" style="left:-48px;top:50%;transform:translateY(-50%);width:320px;height:320px;" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+    <path d="M0 320A260 260 0 0 0 260 60H0Z" fill="#7e4d2d"/>
+    <rect x="128" y="0" width="10" height="320" fill="#0e0e0e"/>
+    <circle cx="133" cy="186" r="40" fill="#cf632a"/>
+  </svg>
   <div class="wrap">
     <span class="eyebrow eyebrow--plain reveal">{{ section.settings.eyebrow }}</span>
     <p class="manifesto__text reveal" style="--d:.1s">
@@ -15,18 +20,19 @@
     <span class="manifesto__sign reveal" style="--d:.2s">{{ section.settings.sign }}</span>
   </div>
 </section>
+<div class="asad-four-tone-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 {% schema %}
 {
   "name": "Manifesto",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Philosophy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "01 // Our Philosophy" },
     { "type": "inline_richtext", "id": "part_1", "label": "Text part 1", "default": "We believe <em>radiance</em> should never feel forced" },
     { "type": "image_picker", "id": "image_1", "label": "Inline image 1" },
-    { "type": "inline_richtext", "id": "part_2", "label": "Text part 2", "default": "— it is gently shaped through rituals" },
+    { "type": "inline_richtext", "id": "part_2", "label": "Text part 2", "default": ", gently shaped through rituals" },
     { "type": "image_picker", "id": "image_2", "label": "Inline image 2" },
     { "type": "inline_richtext", "id": "part_3", "label": "Text part 3", "default": "that bring you back to feeling <em>unmistakably you.</em>" },
-    { "type": "text", "id": "sign", "label": "Signature", "default": "— Crafted by AsadDevLabs" }
+    { "type": "text", "id": "sign", "label": "Signature", "default": "Crafted by AsadDevLabs" }
   ],
   "presets": [{ "name": "Manifesto" }]
 }

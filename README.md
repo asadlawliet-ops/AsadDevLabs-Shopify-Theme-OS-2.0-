@@ -1,16 +1,17 @@
 <div align="center">
 
-# AsadDevLabs Theme — Shopify OS 2.0
+# AsadDevLabs Theme | Shopify OS 2.0 (Material Design 3)
 
-**An editorial luxury wellness Shopify Online Store 2.0 theme built with native Liquid sections, zero-bloat vanilla JS, an Ajax cart drawer, and an interactive live demo.**
+**A luxury wellness Shopify Online Store 2.0 theme built on official Google Material Design 3 Light Cream and Dark Obsidian tokens, restrained Swiss-Bauhaus geometry, native Liquid sections, and a unified zero-dependency Ajax Cart Drawer.**
 
 Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT License
 
-![Shopify OS 2.0](https://img.shields.io/badge/Shopify-OS%202.0-141414)
-![Liquid](https://img.shields.io/badge/Liquid-23%20Sections-a8834f)
-![Zero Dependencies](https://img.shields.io/badge/JS-Zero%20Dependencies-141414)
-![i18n](https://img.shields.io/badge/Locales-EN%20%7C%20DE-4a3328)
-![License](https://img.shields.io/badge/license-MIT-141414)
+![Shopify OS 2.0](https://img.shields.io/badge/Shopify-OS%202.0-0e0e0e)
+![Design System](https://img.shields.io/badge/Design-Material%203%20%C3%97%20Bauhaus-7e4d2d)
+![Liquid](https://img.shields.io/badge/Liquid-23%20Sections-cf632a)
+![Zero Dependencies](https://img.shields.io/badge/JS-Zero%20Dependencies-0e0e0e)
+![Locales](https://img.shields.io/badge/Locales-EN%20%7C%20DE-7e4d2d)
+![License](https://img.shields.io/badge/license-MIT-0e0e0e)
 
 **[Live Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/)** · **[Product Page Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-Theme-OS-2.0-/demo/product.html)** · **[AsadDevLabs](https://www.asaddevlabs.site/)**
 
@@ -20,50 +21,52 @@ Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT 
 
 ### Live Interaction Preview
 
-![AsadDevLabs Shopify OS 2.0 interactive walkthrough](preview/demo.gif)
+![AsadDevLabs Shopify OS 2.0 Material Design 3 interactive walkthrough](preview/demo.gif)
 
-> **Try it locally:** Open `demo/index.html` in any browser — zero build step, zero backend required.
+> **Try it locally:** Open `demo/index.html` in any browser with zero build step and zero backend required.
 
 ---
 
 ## Visual Gallery
 
-| Editorial Hero & Header | Sticky 3-Step Ritual |
+| Light Cream M3 Hero & Header | Dark Obsidian M3 3-Step Ritual |
 | :---: | :---: |
-| ![Editorial Hero](preview/01-home-hero.png) | ![Sticky 3-Step Ritual](preview/02-home-ritual.png) |
-| **Product Detail Page (PDP)** | **Slide-Out Ajax Cart Drawer** |
-| ![Product Detail Page](preview/03-product-pdp.png) | ![Slide-Out Cart Drawer](preview/04-cart-drawer.png) |
+| ![Light Cream M3 Hero](preview/01-home-hero.png) | ![Dark Obsidian M3 Ritual](preview/02-home-ritual.png) |
+| **Material 3 Product Detail Page (PDP)** | **Unified Light M3 Ajax Cart Drawer** |
+| ![Material 3 Product Detail Page](preview/03-product-pdp.png) | ![Unified Light M3 Ajax Cart Drawer](preview/04-cart-drawer.png) |
 
 ---
 
 ## What It Solves
 
-- **Zero app bloat, instant paint:** Built entirely with native Shopify Liquid, modern CSS custom properties, and a single deferred vanilla JS bundle (`theme.js` — zero jQuery, zero React, zero third-party sliders).
-- **Editorial brand elevation:** Combines `Cormorant Garamond` display typography, `Manrope` body copy, warm travertine/ivory palette tokens, subtle film grain, and `cubic-bezier(0.22, 1, 0.36, 1)` motion curves for a magazine-grade storefront out of the box.
-- **Dev-store resilient:** Ships with complete empty-catalog showcases (`home-showcase`, `product-showcase`), a password-gate storefront (`templates/password.json`), and a graceful 404 fallback so client preview stores never render dead-ends.
-- **Safe, merchant-friendly customization:** Every section exposes clean OS 2.0 Theme Editor schemas, supports drag-and-drop blocks, and separates translations cleanly into `locales/en.default.json` and `locales/de.json`.
+- **Zero app bloat, instant paint:** Built entirely with native Shopify Liquid, compiled Google Material Design 3 CSS custom properties (`assets/asad-m3-tokens.css`), and a single deferred vanilla JS bundle (`assets/theme.js` with zero jQuery, zero React, and zero paid third-party slider or cart apps).
+- **Light Cream primary polarity with Dark Obsidian accent bands:** Pairs Warm Cream (`#fffbf0`), Warm Sand (`#f2e5d0`), and Espresso Brown (`#7e4d2d`) surfaces with deliberate Dark Obsidian (`#0e0e0e` + `#de9662` Tan) sections for the announcement ticker, 3-step ritual scrollytelling band, accent review card, and footer, all WCAG AA/AAA contrast audited.
+- **Viewport-disciplined above-the-fold framing:** Locked hero (`100svh`), compact 4-card product rows, and a laptop-tuned PDP keep the hero headline, primary CTAs, product cards, and PDP Add-to-Cart row cleanly visible above the fold on 1080p desktop viewports (`1536×705` at 125% scaling and `1440×900`) alongside a clean visible Material 3 scrollbar.
+- **Unified Light M3 Ajax Cart Drawer:** Shares the Material 3 modal side-sheet architecture of [Shopify-OS-2.0-Ajax-Cart-Drawer](https://github.com/asadlawliet-ops/Shopify-OS-2.0-Ajax-Cart-Drawer), featuring a tonal free-shipping card that turns M3 green on unlock, interactive pill `- 1 +` steppers and `Remove` wired to `/cart/change.js`, and a sticky Warm Sand subtotal footer.
+- **Dev-store resilient:** Ships with complete empty-catalog showcases (`home-showcase`, `product-showcase`), a Material 3 Single-Select Segmented switcher, a password-gate storefront (`templates/password.json`), and a graceful 404 fallback so fresh stores never hit dead-ends.
 
 ## Features
 
 | Feature | Details |
 | --- | --- |
-| **23 Modular OS 2.0 Sections** | Hero, marquee ticker, editorial manifesto, featured collection, sticky 3-step ritual, testimonial rail, digital spotlight, rotating guarantee seal, newsletter, full PDP, comparison matrix, FAQ accordion, password gate, search, cart, and 404 |
-| **Ajax Slide-Out Cart Drawer** | Live free-shipping progress bar, dynamic cart count badges, XSS-safe DOM rendering (`createElement` + `textContent`), plus offline local cart simulation for static demos |
-| **High-Converting PDP** | Scroll-snap media gallery with counter, color swatches, bundle option cards with dynamic compare-at savings, live dispatch ETA countdown, sticky mobile/desktop ATC bar, and collapsible detail tabs |
+| **Official Material 3 + Bauhaus System** | Compiled `asad-m3-tokens.css`, `Outfit` (600/700/800) headlines, `Roboto` UI copy, `JetBrains Mono` metrics/indices, pill buttons, expressive `28px 28px 28px 8px` cards, 4-tone structural hairlines, and ultra-muted flat-matte Bauhaus geometric accents |
+| **23 Modular OS 2.0 Sections** | Hero, marquee ticker, editorial manifesto, featured collection, sticky Dark Obsidian 3-step ritual, testimonial rail, digital spotlight, rotating guarantee seal, newsletter, full PDP, comparison matrix, FAQ accordion, password gate, search, cart, and 404 |
+| **Unified Ajax Cart Drawer** | Live free-shipping progress bar with unlocked green state, header + drawer item counts, interactive `- 1 +` pill steppers and `Remove` via `/cart/change.js`, XSS-safe DOM rendering (`createElement` + `textContent`), plus offline local cart state for static demos |
+| **High-Converting PDP** | Scroll-snap media gallery with counter, color swatches, bundle option cards with dynamic compare-at savings, live dispatch ETA countdown, sticky ATC bar, and collapsible detail tabs |
 | **Multi-Language i18n** | English (`en.default.json`) default with full German (`de.json`) locale file ready for Shopify Markets |
-| **SEO & Structured Data** | Open Graph, Twitter cards, canonical URLs, Google Search Console verification setting, plus JSON-LD `Organization`, `WebSite`, and `Product` schemas |
-| **Accessibility & Performance** | Skip-to-content link, semantic `<details>`/`<summary>` accordions, ARIA labels, `fetchpriority="high"` LCP hero image, responsive `widths`/`sizes`, and deferred JS |
+| **SEO, Accessibility & Theme Check** | Open Graph, Twitter cards, JSON-LD `Organization`/`WebSite`/`Product` schemas, skip-to-content link, semantic `<details>` accordions, `fetchpriority="high"` LCP hero image, and 0 errors in `shopify theme check` |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
+  Tokens["assets/asad-m3-tokens.css"] --> CSS["assets/theme.css"]
   Layout["layout/theme.liquid"] --> Header["sections/header.liquid"]
   Layout --> Main["templates/*.json (23 Sections)"]
   Layout --> Footer["sections/footer.liquid"]
   Layout --> Drawer["snippets/cart-drawer.liquid"]
   Main --> Snippets["snippets/ (product-card, seo-meta, logo, icon-sprite)"]
-  Main --> Assets["assets/ (theme.css, theme.js, 13 editorial JPEGs)"]
+  Main --> Assets["assets/ (theme.css, theme.js, monograms, 13 JPEGs)"]
   Locales["locales/ (en.default.json, de.json)"] --> Layout
   Config["config/ (settings_schema.json, settings_data.json)"] --> Layout
   Demo["demo/ (index.html, product.html)"] --> Assets
@@ -76,12 +79,15 @@ AsadDevLabs-Shopify-Theme-OS-2.0-/
 ├── .nojekyll                   # Disables Jekyll on GitHub Pages for .liquid files
 ├── index.html                  # Redirects GitHub Pages root to ./demo/
 ├── assets/
-│   ├── theme.css               # Complete editorial design system & tokens
-│   ├── theme.js                # Zero-dependency storefront & Ajax cart controller
+│   ├── asad-m3-tokens.css      # Compiled official AsadDevLabs Material Design 3 tokens
+│   ├── theme.css               # Light Cream + Dark Obsidian M3 storefront & cart styles
+│   ├── theme.js                # Zero-dependency storefront & /cart/change.js controller
+│   ├── asad-logo-dark.png      # Official A° monogram for light surfaces
+│   ├── asad-logo-light.png     # Official A° monogram for dark obsidian surfaces
 │   └── adl-*.jpg               # 13 bespoke editorial & studio product photos
 ├── config/
 │   ├── settings_data.json      # Default theme settings object
-│   └── settings_schema.json    # Theme Editor settings definitions
+│   └── settings_schema.json    # Theme Editor settings definitions (v2.0.0)
 ├── demo/
 │   ├── index.html              # Interactive static homepage preview
 │   └── product.html            # Interactive static PDP preview
@@ -103,14 +109,14 @@ AsadDevLabs-Shopify-Theme-OS-2.0-/
 
 ## Quick Start / Installation
 
-### Option 1 — Live Static Preview (Zero Setup)
+### Option 1: Live Static Preview (Zero Setup)
 ```bash
 git clone https://github.com/asadlawliet-ops/AsadDevLabs-Shopify-Theme-OS-2.0-.git
 cd AsadDevLabs-Shopify-Theme-OS-2.0-
 # Open demo/index.html in your browser
 ```
 
-### Option 2 — Deploy to a Shopify Store via Shopify CLI
+### Option 2: Deploy to a Shopify Store via Shopify CLI
 ```bash
 shopify theme dev --store your-store.myshopify.com
 ```
@@ -120,7 +126,7 @@ To push directly to an unpublished theme slot:
 shopify theme push --store your-store.myshopify.com --unpublished
 ```
 
-### Option 3 — Validate Theme Structure Locally
+### Option 3: Validate Theme Structure Locally
 ```bash
 shopify theme check
 ```
@@ -131,13 +137,13 @@ shopify theme check
 | :--- | :--- |
 | Brand logo, favicon, contact email | Theme Editor → **Theme settings → Brand** (`config/settings_schema.json`) |
 | Free-shipping threshold | Theme Editor → **Theme settings → Cart** |
-| Storefront color & typography tokens | `:root` block in `assets/theme.css` |
+| Official M3 palette & typography tokens | `assets/asad-m3-tokens.css` and `:root` bridge in `assets/theme.css` |
 | Translations (EN / DE) | `locales/en.default.json` and `locales/de.json` |
 | Empty-store showcase switcher | Theme Editor → **Theme settings → SEO & Storefront** |
 
 ## About AsadDevLabs
 
-**[AsadDevLabs](https://www.asaddevlabs.site/)** builds fast, conversion-focused Shopify OS 2.0 themes & custom sections, Next.js web applications, custom portals/dashboards, and n8n automations.
+**[AsadDevLabs](https://www.asaddevlabs.site/)** builds fast, conversion-focused Shopify OS 2.0 themes and custom sections, Next.js web applications, custom client portals, and n8n commerce automations.
 
 Need a bespoke Shopify theme, speed/CRO audit, or custom Liquid architecture for your brand? **[Get in touch →](https://www.asaddevlabs.site/)** · `asadlawliet@gmail.com`
 
